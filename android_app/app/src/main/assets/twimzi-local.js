@@ -249,6 +249,64 @@
 
   }, false);
 
+  function navigateTo(screen) {
+    window.location.href = 'twimzi_' + screen + '.html';
+  }
+
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest && event.target.closest('button');
+    if (!button || event.defaultPrevented) return;
+    var label = (button.innerText || button.getAttribute('aria-label') || '').replace(/\\s+/g, ' ').trim().toLowerCase();
+
+    if (button.classList.contains('nav-tab')) {
+      if (label.indexOf('home') !== -1) { navigateTo('home'); return; }
+      if (label.indexOf('explore') !== -1) { navigateTo('businesses'); return; }
+      if (label.indexOf('saved') !== -1) { navigateTo('saved_hub'); return; }
+    }
+
+    if (button.id === 'add-story-btn') { navigateTo('create_story'); return; }
+
+    if (button.hasAttribute('data-close-sheet') && button.dataset.closeSheet === 'create-sheet') {
+      if (label.indexOf('create post') !== -1) { navigateTo('create_post'); return; }
+      if (label.indexOf('add story') !== -1) { navigateTo('create_story'); return; }
+      if (label.indexOf('add product') !== -1) { navigateTo('create_product'); return; }
+      if (label.indexOf('add service') !== -1) { navigateTo('create_service'); return; }
+      if (label.indexOf('publish offer') !== -1) { navigateTo('publish_offer'); return; }
+    }
+
+    if (button.classList.contains('card-interactive-2')) {
+      if (label.indexOf('products') !== -1) { navigateTo('products'); return; }
+      if (label.indexOf('services') !== -1 || label.indexOf('professionals') !== -1) { navigateTo('services'); return; }
+      if (label.indexOf('offers') !== -1) { navigateTo('offers_deals'); return; }
+      if (label.indexOf('community') !== -1) { navigateTo('community'); return; }
+      if (label.indexOf('businesses') !== -1 || label.indexOf('suppliers') !== -1 || label.indexOf('manufacturers') !== -1) { navigateTo('businesses'); return; }
+    }
+
+    if (label === 'explore now' || label === 'explore manufacturers' || label === 'find suppliers') { navigateTo('businesses'); return; }
+    if (label.indexOf('view product') !== -1) { navigateTo('products'); return; }
+    if (label.indexOf('visit business profile') !== -1 || label === 'visit profile') { navigateTo('business_profile'); return; }
+
+    if (label === 'my profile') { navigateTo('my_profile'); return; }
+    if (label.indexOf('business dashboard') !== -1) { navigateTo('business_dashboard'); return; }
+    if (label === 'my products') { navigateTo('my_products'); return; }
+    if (label === 'my services') { navigateTo('my_services'); return; }
+    if (label === 'my offers') { navigateTo('my_offers'); return; }
+    if (label === 'my posts') { navigateTo('my_posts'); return; }
+    if (label === 'my stories') { navigateTo('my_stories'); return; }
+    if (label === 'notifications' || label.indexOf('notifications,') === 0) { navigateTo('notifications'); return; }
+    if (label === 'settings') { navigateTo('settings'); return; }
+    if (label.indexOf('help') !== -1 && label.indexOf('support') !== -1) { navigateTo('help_support'); return; }
+
+    if (label.indexOf('contact supplier') !== -1 || label === 'enquire' || label === 'consult' || label === 'book') {
+      showMessage('Enquiry action is running in local demo mode. No message has been sent.');
+      return;
+    }
+    if (label === 'register your business' || label === 'logout' || label === 'request delete') {
+      showMessage('This account action will be connected during the authentication/backend phase.');
+      return;
+    }
+  }, false);
+
   var savedTheme = read('twimzi.local.theme', null);
   if (savedTheme === 'dark') document.documentElement.classList.add('dark');
   if (savedTheme === 'light') document.documentElement.classList.remove('dark');
