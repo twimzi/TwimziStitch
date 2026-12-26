@@ -3,82 +3,265 @@
   window.__twimziLocalReady = true;
 
   var page = (location.pathname.split('/').pop() || 'screen').replace(/\.html?$/i, '');
+  var pageKey = page.replace(/^twimzi_/, '');
   var PREFIX = 'twimzi.local.' + page + '.';
+  var RECORDS_KEY = 'twimzi.local.records';
+  var SUBMISSIONS_KEY = 'twimzi.local.submissions';
+
+  function read(key, fallback) {
+    try {
+      var value = localStorage.getItem(key);
+      return value === null ? fallback : JSON.parse(value);
+    } catch (error) {
+      return fallback;
+    }
+  }
+
+  function write(key, value) {
+    try {
+      localStorage.setItem(key, JSON.stringify(value));
+      return true;
+    } catch (error) {
+      showMessage('Device storage is full; this change was not saved.');
+      return false;
+    }
+  }
 
   function showMessage(message) {
     var node = document.getElementById('twimzi-local-toast');
     if (!node) {
       node = document.createElement('div');
       node.id = 'twimzi-local-toast';
+      node.setAttribute('role', 'status');
+      node.setAttribute('aria-live', 'polite');
       node.style.cssText = 'position:fixed;left:16px;right:16px;bottom:24px;z-index:2147483647;background:#172033;color:#fff;padding:12px 16px;border-radius:12px;font:13px sans-serif;box-shadow:0 4px 16px #0003;text-align:center';
       document.body.appendChild(node);
     }
     node.textContent = message;
     node.style.display = 'block';
     clearTimeout(window.__twimziLocalToastTimer);
-    window.__twimziLocalToastTimer = setTimeout(function () { node.style.display = 'none'; }, 2600);
+    window.__twimziLocalToastTimer = setTimeout(function () { node.style.display = 'none'; }, 2800);
   }
 
   function fieldKey(element, index) {
     return PREFIX + (element.name || element.id || element.getAttribute('aria-label') || ('field-' + index));
   }
 
-  Array.prototype.forEach.call(document.querySelectorAll('input, select, textarea'), function (element, index) {
-    if (element.type === 'password' || element.type === 'file') return;
-    var key = fieldKey(element, index);
-    try {
-      var saved = localStorage.getItem(key);
-      if (saved !== null) {
-        if (element.type === 'checkbox' || element.type === 'radio') element.checked = saved === 'true';
-        else element.value = saved;
+  function collectFields(root) {
+    var fields = {};
+    var elements = root ? root.querySelectorAll('input, select, textarea') : [];
+    Array.prototype.forEach.call(elements, function (element, index) {
+      if (element.type === 'password' || element.type === 'file' || element.disabled) return;
+      var name = element.name || element.id || element.getAttribute('aria-label') ||
+        element.getAttribute('placeholder') || ('field-' + index);
+      if (element.type === 'checkbox' || element.type === 'radio') {
+        if (element.checked) fields[name] = element.value || true;
+      } else {
+        fields[name] = element.value;
       }
-    } catch (error) {}
-    function persist() {
+    });
+    return fields;
+  }
+
+  function saveRecord(type, fields, status) {
+    var records = read(RECORDS_KEY, []);
+    if (!Array.isArray(records)) records = [];
+    var record = {
+      id: 'local-' + Date.now() + '-' + Math.random().toString(36).slice(2, 8),
+      type: type,
+      page: pageKey,
+      status: status || 'saved locally',
+      savedAt: new Date().toISOString(),
+      fields: fields || {}
+    };
+    records.unshift(record);
+    if (!write(RECORDS_KEY, records)) return null;
+    return record;
+  }
+
+  function saveSubmission(form, status) {
+    var fields = collectFields(form);
+    var typeByPage = {
+      create_post: 'post',
+      create_product: 'product',
+      create_service: 'service',
+      publish_offer: 'offer',
+      create_story: 'story',
+      help_support: 'support_ticket',
+      my_profile: 'profile'
+    };
+    var type = typeByPage[pageKey] || 'form_submission';
+    if (type === 'profile') write('twimzi.local.profile', fields);
+
+    var record = saveRecord(type, fields, status || 'submitted locally');
+    var submissions = read(SUBMISSIONS_KEY, []);
+    if (!Array.isArray(submissions)) submissions = [];
+    submissions.unshift({ page: page, savedAt: new Date().toISOString(), fields: fields });
+    write(SUBMISSIONS_KEY, submissions);
+    return record;
+  }
+
+  function persistFormFields() {
+    Array.prototype.forEach.call(document.querySelectorAll('input, select, textarea'), function (element, index) {
+      if (element.type === 'password' || element.type === 'file') return;
+      var key = fieldKey(element, index);
       try {
-        localStorage.setItem(key, (element.type === 'checkbox' || element.type === 'radio') ? String(element.checked) : element.value);
-      } catch (error) {
-        showMessage('Device storage is full; this change was not saved.');
+        var saved = localStorage.getItem(key);
+        if (saved !== null) {
+          if (element.type === 'checkbox' || element.type === 'radio') element.checked = saved === 'true';
+          else if (!element.value) element.value = saved;
+        }
+      } catch (error) {}
+      function persist() {
+        try {
+          localStorage.setItem(key, (element.type === 'checkbox' || element.type === 'radio') ? String(element.checked) : element.value);
+        } catch (error) {
+          showMessage('Device storage is full; this change was not saved.');
+        }
       }
+      element.addEventListener('input', persist);
+      element.addEventListener('change', persist);
+    });
+  }
+
+  function titleFor(record) {
+    var fields = record.fields || {};
+    var preferred = ['srv-title-input', 'edit-name-input', 'story-caption-input', 'post-text-editor'];
+    for (var i = 0; i < preferred.length; i++) {
+      if (fields[preferred[i]]) return String(fields[preferred[i]]);
     }
-    element.addEventListener('input', persist);
-    element.addEventListener('change', persist);
-  });
+    var values = Object.keys(fields).map(function (key) { return fields[key]; });
+    for (var j = 0; j < values.length; j++) {
+      if (typeof values[j] === 'string' && values[j].trim()) return values[j].trim();
+    }
+    return 'Untitled ' + record.type.replace('_', ' ');
+  }
+
+  function renderLocalEntries() {
+    var listTypes = {
+      my_posts: ['post'],
+      my_products: ['product'],
+      my_services: ['service'],
+      my_offers: ['offer'],
+      my_stories: ['story'],
+      help_support: ['support_ticket']
+    };
+    var types = listTypes[pageKey];
+    if (!types) return;
+    var records = read(RECORDS_KEY, []);
+    if (!Array.isArray(records)) return;
+    var entries = records.filter(function (record) { return types.indexOf(record.type) !== -1; });
+    if (!entries.length) return;
+
+    var main = document.querySelector('main') || document.body;
+    var section = document.createElement('section');
+    section.className = 'mx-4 my-4 rounded-xl border border-light-outline-variant bg-light-surface dark:bg-dark-surface p-4';
+    var heading = document.createElement('h2');
+    heading.className = 'font-semibold text-base mb-3';
+    heading.textContent = 'Saved on this device';
+    section.appendChild(heading);
+
+    entries.slice(0, 20).forEach(function (record) {
+      var item = document.createElement('article');
+      item.className = 'rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container p-3 mb-2';
+      var title = document.createElement('p');
+      title.className = 'font-medium text-sm';
+      title.textContent = titleFor(record);
+      var meta = document.createElement('p');
+      meta.className = 'text-xs text-light-on-surface-variant mt-1';
+      meta.textContent = record.status + ' · ' + new Date(record.savedAt).toLocaleString();
+      item.appendChild(title);
+      item.appendChild(meta);
+      section.appendChild(item);
+    });
+    main.insertBefore(section, main.firstChild);
+  }
+
+  persistFormFields();
 
   document.addEventListener('submit', function (event) {
     var form = event.target;
     if (!form || form.tagName !== 'FORM') return;
     event.preventDefault();
-
-    var record = { page: page, savedAt: new Date().toISOString(), fields: {} };
-    Array.prototype.forEach.call(form.elements, function (element) {
-      var name = element.name || element.id;
-      if (!name || element.type === 'password' || element.type === 'file') return;
-      if (element.type === 'checkbox' || element.type === 'radio') {
-        if (element.checked) record.fields[name] = element.value || true;
-      } else {
-        record.fields[name] = element.value;
-      }
-    });
-
-    try {
-      var records = JSON.parse(localStorage.getItem('twimzi.local.submissions') || '[]');
-      records.push(record);
-      localStorage.setItem('twimzi.local.submissions', JSON.stringify(records));
-      showMessage('Saved on this device. Backend sync is not connected.');
-    } catch (error) {
-      showMessage('Could not save locally. Check device storage.');
-    }
+    saveSubmission(form, 'submitted locally');
+    showMessage('Saved on this device. Backend sync is not connected.');
   }, true);
 
   document.addEventListener('click', function (event) {
     var button = event.target.closest && event.target.closest('button');
     if (!button || event.defaultPrevented) return;
-    var form = button.closest('form');
     var label = (button.innerText || button.getAttribute('aria-label') || '').trim().toLowerCase();
-    if (form && /^(save|publish|create|submit|send|post|add)(\b|\s)/.test(label) && button.type === 'button') {
-      event.preventDefault();
-      if (typeof form.requestSubmit === 'function') form.requestSubmit();
-      else form.dispatchEvent(new Event('submit', { bubbles: true, cancelable: true }));
+    var id = button.id || '';
+
+    if (pageKey === 'create_post' && (id === 'publish-post-btn' || id === 'save-draft-btn')) {
+      var postFields = collectFields(document);
+      var postText = document.getElementById('post-text-editor');
+      if (postText && postText.value) postFields.content = postText.value;
+      var postStatus = id === 'save-draft-btn' ? 'draft' : 'published locally';
+      if (!postFields.content && !postFields['post-text-editor']) {
+        showMessage('Write something before saving your post.');
+        return;
+      }
+      saveRecord('post', postFields, postStatus);
+      showMessage(id === 'save-draft-btn' ? 'Post draft saved on this device.' : 'Post published in local demo mode.');
+      return;
+    }
+
+    if (pageKey === 'create_story' && id === 'publish-story-btn') {
+      var storyFields = collectFields(document);
+      var caption = document.getElementById('story-caption-input');
+      if (caption && caption.value) storyFields.caption = caption.value;
+      saveRecord('story', storyFields, 'published locally · demo only');
+      showMessage('Story saved in local demo mode. It is not visible to other users.');
+      return;
+    }
+
+    if ((pageKey === 'create_product' && /^(save draft|publish)$/.test(label)) ||
+        (pageKey === 'create_service' && /^(save draft|publish)$/.test(label)) ||
+        (pageKey === 'publish_offer' && /^(save draft|publish)$/.test(label))) {
+      var root = document.querySelector('form') || document;
+      var fields = collectFields(root);
+      var type = pageKey === 'create_product' ? 'product' : (pageKey === 'create_service' ? 'service' : 'offer');
+      var status = label === 'save draft' ? 'draft' : 'published locally';
+      saveRecord(type, fields, status);
+      if (button.type === 'button') showMessage(type.replace('_', ' ') + (status === 'draft' ? ' draft saved locally.' : ' saved in local demo mode.'));
+    }
+
+    if (button.classList.contains('theme-opt')) {
+      var selectedTheme = button.dataset.theme || 'system';
+      write('twimzi.local.theme', selectedTheme);
+    }
+
+    if (button.id === 'theme-toggle-btn') {
+      var theme = document.documentElement.classList.contains('dark') ? 'dark' : 'light';
+      write('twimzi.local.theme', theme);
+    }
+
+    if (button.classList.contains('city-pick')) {
+      write('twimzi.local.city', button.textContent.trim());
+    }
+
+    if (button.classList.contains('fav-toggle') || button.classList.contains('save-toggle') ||
+        button.classList.contains('save-post-btn') || button.classList.contains('save-toggle') ||
+        button.id === 'detail-save-btn' || button.id === 'save-detail-btn' || button.id === 'save-supplier-btn') {
+      var key = 'twimzi.local.saved.' + (button.getAttribute('aria-label') || button.textContent.trim()).slice(0, 80);
+      write(key, !read(key, false));
     }
   }, false);
+
+  var savedTheme = read('twimzi.local.theme', null);
+  if (savedTheme === 'dark') document.documentElement.classList.add('dark');
+  if (savedTheme === 'light') document.documentElement.classList.remove('dark');
+
+  if (pageKey === 'my_profile') {
+    var profile = read('twimzi.local.profile', null);
+    if (profile) {
+      var name = profile['edit-name-input'];
+      var bio = profile['edit-bio-input'];
+      if (name && document.getElementById('profile-display-name')) document.getElementById('profile-display-name').textContent = name;
+      if (bio && document.getElementById('profile-display-bio')) document.getElementById('profile-display-bio').textContent = bio;
+    }
+  }
+
+  renderLocalEntries();
 })();
