@@ -26,7 +26,7 @@ if not pages:
 
 for page in pages:
     html = page.read_text(encoding="utf-8", errors="replace")
-    for target in re.findall(r'''(?:href|src)\s*=\s*["']([^"']+\.html(?:[?#][^"']*)?)["']''', html, re.I):
+    for target in re.findall(r'''["']([^"']+\.html(?:[?#][^"']*)?)["']''', html, re.I):
         if target.startswith(("http://", "https://", "mailto:", "tel:")):
             continue
         basename = target.split("?", 1)[0].split("#", 1)[0].rsplit("/", 1)[-1]
