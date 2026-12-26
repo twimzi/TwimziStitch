@@ -195,6 +195,11 @@
   document.addEventListener('submit', function (event) {
     var form = event.target;
     if (!form || form.tagName !== 'FORM') return;
+
+    // Password/security actions have their own explicit demo handlers. Never
+    // capture password forms as generic local submissions.
+    if (pageKey === 'account_security' || form.id === 'change-pw-form') return;
+
     event.preventDefault();
     saveSubmission(form, 'submitted locally');
     showMessage('Saved on this device. Backend sync is not connected.');
