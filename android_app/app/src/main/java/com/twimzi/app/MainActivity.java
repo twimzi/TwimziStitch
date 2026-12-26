@@ -159,7 +159,7 @@ public class MainActivity extends AppCompatActivity {
                     }
                     if (resourceId != 0) {
                         InputStream stream = getResources().openRawResource(resourceId);
-                        return new WebResourceResponse("image/png", "UTF-8", stream);
+                        return new WebResourceResponse("image/png", null, stream);
                     }
                 }
                 return super.shouldInterceptRequest(view, request);
