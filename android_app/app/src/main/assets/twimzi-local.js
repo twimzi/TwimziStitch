@@ -178,7 +178,7 @@
         remove.textContent = 'Remove';
         remove.addEventListener('click', function () {
           var saved = read('twimzi.local.savedItems', []);
-          saved.splice(index, 1);
+          saved = saved.filter(function (savedItem) { return savedItem.key !== record.key; });
           write('twimzi.local.savedItems', saved);
           item.remove();
           if (!saved.length) section.remove();
