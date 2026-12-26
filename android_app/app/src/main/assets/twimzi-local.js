@@ -490,6 +490,25 @@
         var nowActive = isFollow ? button.dataset.following === 'true' || button.textContent.trim() === 'Following' :
           button.classList.contains(isLike ? 'text-light-tertiary' : (button.classList.contains('fav-toggle') ? 'text-brand-accent' : 'text-light-primary'));
         write(key, nowActive);
+        if (!isLike && !isFollow) {
+          var container = button;
+          for (var depth = 0; depth < 5 && container.parentElement; depth++) {
+            container = container.parentElement;
+            if (container.querySelector('h2, h3, h4')) break;
+          }
+          var titleNode = container.querySelector('h2, h3, h4');
+          var itemTitle = titleNode ? titleNode.textContent.trim() : (button.getAttribute('aria-label') || container.textContent.trim()).slice(0, 100);
+          var itemType = pageKey === 'businesses' || pageKey === 'business_profile' ? 'business' :
+            (pageKey === 'products' ? 'product' : (pageKey === 'services' ? 'service' :
+            (pageKey === 'offers_deals' || pageKey === 'offer_detail' ? 'offer' :
+            (pageKey === 'community' || pageKey === 'post_detail' || pageKey === 'home' ? 'post' : 'saved item'))));
+          var savedItems = read('twimzi.local.savedItems', []);
+          if (!Array.isArray(savedItems)) savedItems = [];
+          var itemKey = pageKey + ':' + index + ':' + itemTitle;
+          savedItems = savedItems.filter(function (item) { return item.key !== itemKey; });
+          if (nowActive) savedItems.unshift({ key: itemKey, type: itemType, title: itemTitle, savedAt: new Date().toISOString() });
+          write('twimzi.local.savedItems', savedItems);
+        }
       }, 0);
     });
   });
