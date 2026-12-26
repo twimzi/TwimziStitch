@@ -68,11 +68,11 @@ public class MainActivity extends AppCompatActivity {
         LINK_ROUTES.put("twimzibusinessprofile", "business_profile");
         LINK_ROUTES.put("twimzisuppliers", "businesses");
         LINK_ROUTES.put("twimzibusinessdashboard", "business_dashboard");
-        LINK_ROUTES.put("twimzemyprofile", "my_profile");
-        LINK_ROUTES.put("twimzemyproducts", "my_products");
-        LINK_ROUTES.put("twimzemyservices", "my_services");
-        LINK_ROUTES.put("twimzemyoffers", "my_offers");
-        LINK_ROUTES.put("twimzemyposts", "my_posts");
+        LINK_ROUTES.put("twimzimyprofile", "my_profile");
+        LINK_ROUTES.put("twimzimyproducts", "my_products");
+        LINK_ROUTES.put("twimzimyservices", "my_services");
+        LINK_ROUTES.put("twimzimyoffers", "my_offers");
+        LINK_ROUTES.put("twimzimyposts", "my_posts");
         LINK_ROUTES.put("twimzicreatepost", "create_post");
         LINK_ROUTES.put("twimzicreateproduct", "create_product");
         LINK_ROUTES.put("twimzicreateservice", "create_service");
@@ -80,6 +80,7 @@ public class MainActivity extends AppCompatActivity {
         LINK_ROUTES.put("twimziaccountsecurity", "account_security");
         LINK_ROUTES.put("twimzihelpsupport", "help_support");
         LINK_ROUTES.put("twimzisettings", "settings");
+        LINK_ROUTES.put("twimzicommunity", "community");
         LINK_ROUTES.put("twimziproducts", "products");
         LINK_ROUTES.put("twimziservices", "services");
         LINK_ROUTES.put("twimzioffers", "offers_deals");
