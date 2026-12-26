@@ -1,0 +1,365 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Twimzi — My Profile</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-teal': '#0D9488',
+        'brand-slate': '#F8FAFC',
+        'brand-accent': '#F97316',
+        'brand-ink': '#172033',
+        'brand-muted': '#64748B',
+        'teal-95': '#E6F7F5',
+        'teal-90': '#B3FFF3',
+        'accent-95': '#FFF1E6',
+        'accent-90': '#FFDBCA',
+        'pastel-products': '#E6F7F5',
+        'pastel-services': '#EAF2FF',
+        'pastel-offers': '#FFF1E6',
+        'pastel-manufacturers': '#EEF0FF',
+        'pastel-suppliers': '#E8F8F0',
+        'pastel-professionals': '#FEF6E6',
+        'pastel-businesses': '#FCECEF',
+        'pastel-community': '#F1F5F9',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#00685F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E6F7F5',
+        'light-on-primary-container': '#003732',
+        'light-secondary': '#3F6560',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C2EBE3',
+        'light-on-secondary-container': '#0E3632',
+        'light-tertiary': '#C2410C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFF1E6',
+        'light-on-tertiary-container': '#552100',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#172033',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172033',
+        'light-surface-variant': '#F8FAFC',
+        'light-on-surface-variant': '#475569',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#4CBCAF',
+        'dark-on-primary': '#003732',
+        'dark-primary-container': '#005049',
+        'dark-on-primary-container': '#B3FFF3',
+        'dark-secondary': '#A6CFC8',
+        'dark-on-secondary': '#0E3632',
+        'dark-secondary-container': '#274D48',
+        'dark-on-secondary-container': '#C2EBE3',
+        'dark-tertiary': '#FF8D4B',
+        'dark-on-tertiary': '#341100',
+        'dark-tertiary-container': '#783200',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1320',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0F172A',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-surface-container-lowest': '#090F1A',
+        'dark-surface-container-low': '#131C2E',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#283548',
+        'dark-surface-container-highest': '#334155',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#283548',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-xs-plus': '8px',
+        'gutter-sm': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '15px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container-low dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div id="app-shell" class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface dark:bg-dark-surface flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Status Bar -->
+    <div class="sticky top-0 z-40 bg-light-surface dark:bg-dark-surface px-page-margin pt-gutter-xs-plus pb-gutter-xs flex items-center justify-between text-light-on-surface dark:text-dark-on-surface">
+      <span class="font-label text-label-md tabular-nums">9:41</span>
+      <div class="flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">wifi</span>
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">battery_full</span>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-7 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../twimzi-home/TwimziHome.html" aria-label="Back to Home" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+          <span class="material-symbols-outlined text-title-lg">arrow_back</span>
+        </a>
+        <h1 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-lg">My Profile</h1>
+      </div>
+      <div class="flex items-center gap-gutter-xs-plus shrink-0">
+        <button type="button" id="toggle-edit-btn" class="rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container px-gutter-sm py-gutter-xs font-label text-label-sm">Edit Profile</button>
+        <a href="../twimzi-settings/TwimziSettings.html" aria-label="Settings" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="material-symbols-outlined text-title-lg">settings</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Success Confirmation Banner -->
+    <div id="save-success-banner" hidden class="mx-page-margin mt-gutter-sm rounded-lg bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container p-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-xs-plus">
+        <span class="material-symbols-outlined text-title-md">check_circle</span>
+        <span class="font-label text-label-md">Profile updated successfully</span>
+      </div>
+      <button type="button" id="dismiss-success-btn" class="font-label text-label-sm underline">Dismiss</button>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col gap-section pt-gutter-md px-page-margin">
+
+      <!-- Profile Overview Identity -->
+      <section class="flex flex-col items-center text-center gap-gutter-sm">
+        <div class="relative">
+          <img src="images/image_1.png" alt="Aarav Sharma" class="w-24 h-24 rounded-full object-cover border-2 border-light-primary dark:border-dark-primary shadow-sm">
+          <button type="button" id="change-photo-btn" aria-label="Upload or change profile photo" class="absolute bottom-0 right-0 w-8 h-8 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border-2 border-light-surface dark:border-dark-surface flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-body-md">photo_camera</span>
+          </button>
+        </div>
+        <div class="flex flex-col gap-0.5 items-center">
+          <div class="flex items-center gap-gutter-xs">
+            <h2 id="profile-display-name" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Aarav Sharma</h2>
+            <span class="material-symbols-outlined text-title-md text-light-primary dark:text-dark-primary" style="font-variation-settings: &#39;FILL&#39; 1;">verified</span>
+          </div>
+          <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Founder · Sharma Industrial Hub · Ludhiana, Punjab</span>
+          <span class="mt-1 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container px-gutter-sm py-0.5 font-label text-label-sm">Verified Account (Email &amp; Phone)</span>
+        </div>
+      </section>
+
+      <!-- Unified Account Switcher to Business Owner Dashboard -->
+      <section class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm min-w-0">
+          <span class="w-10 h-10 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary inline-flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined">storefront</span>
+          </span>
+          <div class="flex flex-col min-w-0">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate">Sharma Industrial Hub</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">Switch to Business Management</span>
+          </div>
+        </div>
+        <a href="../twimzi-business-dashboard/TwimziBusinessDashboard.html" class="rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-sm shrink-0">Dashboard</a>
+      </section>
+
+      <!-- Overview View -->
+      <div id="profile-overview-panel" class="flex flex-col gap-section">
+        <!-- About / Bio -->
+        <section class="flex flex-col gap-gutter-xs">
+          <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">About</h3>
+          <p id="profile-display-bio" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+            Manufacturing precision EV motor housings and industrial CNC components in Ludhiana. Connecting with local suppliers, exporters, and retail partners across India.
+          </p>
+        </section>
+
+        <!-- Contact & Location Details -->
+        <section class="flex flex-col gap-gutter-xs-plus">
+          <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Contact &amp; Location</h3>
+          <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+            <div class="p-gutter-sm flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary">mail</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Email</span>
+                <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface truncate">aarav.sharma@sharmahub.in</span>
+              </div>
+            </div>
+            <div class="p-gutter-sm flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary">call</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Phone</span>
+                <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface tabular-nums">+91 98142 50912</span>
+              </div>
+            </div>
+            <div class="p-gutter-sm flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary">location_on</span>
+              <div class="flex flex-col min-w-0">
+                <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Location</span>
+                <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface">Focal Point, Ludhiana, Punjab</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Social Media Links -->
+        <section class="flex flex-col gap-gutter-xs-plus pb-gutter-md">
+          <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface">Social Links</h3>
+          <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+            <div class="p-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-light-primary dark:text-dark-primary">language</span>
+                <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface truncate">www.sharmaindustrial.in</span>
+              </div>
+              <span class="material-symbols-outlined text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">open_in_new</span>
+            </div>
+            <div class="p-gutter-sm flex items-center justify-between gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="material-symbols-outlined text-light-primary dark:text-dark-primary">share</span>
+                <span class="font-body text-body-sm text-light-on-surface dark:text-dark-on-surface truncate">linkedin.com/in/aarav-sharma-ind</span>
+              </div>
+              <span class="material-symbols-outlined text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">open_in_new</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Edit Profile Form (Toggleable) -->
+      <form id="profile-edit-form" hidden class="flex flex-col gap-gutter-md pb-gutter-md">
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Full Name</span>
+          <input id="edit-name-input" type="text" value="Aarav Sharma" required class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Email Address</span>
+          <input type="email" value="aarav.sharma@sharmahub.in" required class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Phone Number</span>
+          <input type="tel" value="+91 98142 50912" required class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">City &amp; State</span>
+          <input type="text" value="Ludhiana, Punjab" required class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md">
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Bio / About</span>
+          <textarea id="edit-bio-input" rows="3" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm">Manufacturing precision EV motor housings and industrial CNC components in Ludhiana. Connecting with local suppliers, exporters, and retail partners across India.</textarea>
+        </label>
+        <label class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Website / Social Link</span>
+          <input type="url" value="https://www.sharmaindustrial.in" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm">
+        </label>
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+          <button type="button" id="cancel-edit-btn" class="rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface py-gutter-sm font-label text-label-lg">Cancel</button>
+          <button type="submit" class="rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary py-gutter-sm font-label text-label-lg">Save Changes</button>
+        </div>
+      </form>
+
+    </main>
+
+    <!-- Bottom Navigation -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-light-surface dark:bg-dark-surface border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs-plus flex items-center justify-around">
+      <a href="../twimzi-home/TwimziHome.html" class="nav-tab flex flex-col items-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-headline-md">home</span><span class="font-label text-label-sm">Home</span></a>
+      <a href="../twimzi-community/TwimziCommunity.html" class="nav-tab flex flex-col items-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-headline-md">explore</span><span class="font-label text-label-sm">Explore</span></a>
+      <a href="../twimzi-create-post/TwimziCreatePost.html" aria-label="Create content" class="flex flex-col items-center -mt-5"><span class="w-12 h-12 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-md flex items-center justify-center"><span class="material-symbols-outlined text-headline-md">add</span></span><span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface mt-0.5">Create</span></a>
+      <a href="../twimzi-saved-hub/TwimziSavedHub.html" class="nav-tab flex flex-col items-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant"><span class="material-symbols-outlined text-headline-md">bookmark</span><span class="font-label text-label-sm">Saved</span></a>
+      <a href="../twimzi-settings/TwimziSettings.html" class="nav-tab flex flex-col items-center gap-0.5 text-light-primary dark:text-dark-primary"><span class="material-symbols-outlined text-headline-md">menu</span><span class="font-label text-label-sm">More</span></a>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const toggleBtn = document.getElementById('toggle-edit-btn');
+      const overview = document.getElementById('profile-overview-panel');
+      const form = document.getElementById('profile-edit-form');
+      const cancelBtn = document.getElementById('cancel-edit-btn');
+      const banner = document.getElementById('save-success-banner');
+      const dismissBtn = document.getElementById('dismiss-success-btn');
+
+      function setEditMode(editing) {
+        if (overview) overview.hidden = editing;
+        if (form) form.hidden = !editing;
+        if (toggleBtn) toggleBtn.textContent = editing ? 'View Profile' : 'Edit Profile';
+      }
+
+      toggleBtn?.addEventListener('click', () => setEditMode(form ? form.hidden : true));
+      cancelBtn?.addEventListener('click', () => setEditMode(false));
+      form?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const nameVal = document.getElementById('edit-name-input')?.value;
+        const bioVal = document.getElementById('edit-bio-input')?.value;
+        if (nameVal) document.getElementById('profile-display-name').textContent = nameVal;
+        if (bioVal) document.getElementById('profile-display-bio').textContent = bioVal;
+        setEditMode(false);
+        if (banner) banner.hidden = false;
+      });
+      dismissBtn?.addEventListener('click', () => { if (banner) banner.hidden = true; });
+    })();
+  </script>
+
+
+</body></html>

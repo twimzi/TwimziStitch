@@ -1,0 +1,1015 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Twimzi — Services</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-teal': '#0D9488',
+        'brand-slate': '#F8FAFC',
+        'brand-accent': '#F97316',
+        'brand-ink': '#172033',
+        'brand-muted': '#64748B',
+        'teal-95': '#E6F7F5',
+        'teal-90': '#B3FFF3',
+        'accent-95': '#FFF1E6',
+        'accent-90': '#FFDBCA',
+        'pastel-products': '#E6F7F5',
+        'pastel-services': '#EAF2FF',
+        'pastel-offers': '#FFF1E6',
+        'pastel-manufacturers': '#EEF0FF',
+        'pastel-suppliers': '#E8F8F0',
+        'pastel-professionals': '#FEF6E6',
+        'pastel-businesses': '#FCECEF',
+        'pastel-community': '#F1F5F9',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#00685F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E6F7F5',
+        'light-on-primary-container': '#003732',
+        'light-secondary': '#3F6560',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C2EBE3',
+        'light-on-secondary-container': '#0E3632',
+        'light-tertiary': '#C2410C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFF1E6',
+        'light-on-tertiary-container': '#552100',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#172033',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172033',
+        'light-surface-variant': '#F8FAFC',
+        'light-on-surface-variant': '#475569',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#4CBCAF',
+        'dark-on-primary': '#003732',
+        'dark-primary-container': '#005049',
+        'dark-on-primary-container': '#B3FFF3',
+        'dark-secondary': '#A6CFC8',
+        'dark-on-secondary': '#0E3632',
+        'dark-secondary-container': '#274D48',
+        'dark-on-secondary-container': '#C2EBE3',
+        'dark-tertiary': '#FF8D4B',
+        'dark-on-tertiary': '#341100',
+        'dark-tertiary-container': '#783200',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1320',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0F172A',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-surface-container-lowest': '#090F1A',
+        'dark-surface-container-low': '#131C2E',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#283548',
+        'dark-surface-container-highest': '#334155',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#283548',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-xs-plus': '8px',
+        'gutter-sm': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '15px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface-container-low dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div id="app-shell" class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface dark:bg-dark-surface flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Android Status Bar -->
+    <div class="sticky top-0 z-40 bg-light-surface dark:bg-dark-surface px-page-margin pt-gutter-xs-plus pb-gutter-xs flex items-center justify-between text-light-on-surface dark:text-dark-on-surface">
+      <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">9:41</span>
+      <div class="flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">wifi</span>
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">battery_full</span>
+      </div>
+    </div>
+
+    <!-- 1. Header -->
+    <header class="sticky top-7 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-sm flex items-center justify-between">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../twimzi-home/TwimziHome.html" aria-label="Back to Home" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+          <span class="material-symbols-outlined text-title-lg">arrow_back</span>
+        </a>
+        <div class="flex flex-col min-w-0">
+          <h1 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface leading-tight truncate" data-design-text-token="title-lg">Services</h1>
+          <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="label-sm">Local &amp; International</span>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-xs-plus shrink-0">
+        <button type="button" aria-label="Notifications, 3 unread" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="material-symbols-outlined text-headline-md">notifications</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-5 h-5 px-gutter-xs rounded-full bg-light-tertiary dark:bg-dark-tertiary text-light-on-tertiary dark:text-dark-on-tertiary">
+            <span class="font-label text-label-sm tabular-nums" data-design-text-token="label-sm">3</span>
+          </span>
+        </button>
+
+        <button type="button" id="profile-access-btn" aria-label="Open profile menu" class="w-10 h-10 rounded-full overflow-hidden border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+          <img src="images/image_1.png" alt="User profile" class="w-full h-full object-cover">
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Scrollable Content -->
+    <main class="flex-1 flex flex-col gap-section pt-gutter-md">
+
+      <!-- 2. Search Bar with Location & Filter Controls -->
+      <section class="px-page-margin flex flex-col gap-gutter-xs-plus relative z-20">
+        <form id="service-search-form" data-component-id="searchbar-with-suggestions" data-component-type="searchbar" data-component-variant="with-suggestions" role="search" class="relative flex items-center w-full rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs-plus gap-gutter-xs-plus shadow-sm focus-within:border-light-primary dark:focus-within:border-dark-primary">
+          <span class="material-symbols-outlined text-light-outline dark:text-dark-outline text-title-lg shrink-0" aria-hidden="true">search</span>
+          <input id="service-search-input" type="search" aria-label="Search services or service providers" placeholder="Search services or service providers..." role="combobox" aria-expanded="false" aria-autocomplete="list" aria-controls="service-search-suggestions" class="w-full bg-transparent border-0 p-0 font-body text-body-md text-light-on-surface dark:text-dark-on-surface placeholder:text-light-outline dark:placeholder:text-dark-outline focus:ring-0">
+          <button type="button" id="open-location-btn" aria-label="Select location: Ludhiana" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container px-gutter-xs-plus py-gutter-xs shrink-0">
+            <span class="material-symbols-outlined text-body-md">location_on</span>
+            <span id="selected-city-label" class="font-label text-label-sm" data-design-text-token="label-sm">Ludhiana</span>
+          </button>
+          <button type="button" id="open-filter-btn" aria-label="Open service filters" class="inline-flex items-center justify-center w-8 h-8 rounded-full bg-light-surface dark:bg-dark-surface-container-low text-light-primary dark:text-dark-primary border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+            <span class="material-symbols-outlined text-title-md">tune</span>
+          </button>
+        </form>
+
+        <!-- Search Suggestions Dropdown -->
+        <div id="service-search-suggestions" hidden class="rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-md p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Popular Service Searches</span>
+            <button type="button" id="close-service-search" class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Close</button>
+          </div>
+          <div class="flex flex-wrap gap-gutter-xs-plus">
+            <button type="button" class="suggestion-pill rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-body-sm">GST &amp; Tax Filing</button>
+            <button type="button" class="suggestion-pill rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-body-sm">Emergency Electrician</button>
+            <button type="button" class="suggestion-pill rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-body-sm">Export Logistics</button>
+            <button type="button" class="suggestion-pill rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs font-body text-body-sm">Deep Home Cleaning</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Quick Service Filters -->
+      <section aria-label="Quick service filters" class="pl-page-margin">
+        <div class="flex items-center gap-gutter-xs-plus overflow-x-auto no-scrollbar pr-page-margin">
+          <button type="button" data-filter="all" class="disc-chip shrink-0 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-md py-gutter-xs-plus font-label text-label-md" data-design-text-token="label-md">All Services</button>
+          <button type="button" data-filter="nearby" class="disc-chip shrink-0 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-xs-plus font-label text-label-md" data-design-text-token="label-md">Nearby</button>
+          <button type="button" data-filter="trending" class="disc-chip shrink-0 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-xs-plus font-label text-label-md" data-design-text-token="label-md">Trending</button>
+          <button type="button" data-filter="new" class="disc-chip shrink-0 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-xs-plus font-label text-label-md" data-design-text-token="label-md">New</button>
+          <button type="button" data-filter="featured" class="disc-chip shrink-0 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-xs-plus font-label text-label-md" data-design-text-token="label-md">Featured</button>
+          <button type="button" data-filter="available" class="disc-chip shrink-0 inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-xs-plus font-label text-label-md" data-design-text-token="label-md">
+            <span class="w-2 h-2 rounded-full bg-light-primary dark:bg-dark-primary"></span>
+            <span>Available Now</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 15. Empty State (shown when search/filters match 0 services) -->
+      <section id="services-empty-state" hidden class="px-page-margin">
+        <div class="rounded-lg border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-lg flex flex-col items-center text-center gap-gutter-sm">
+          <span class="w-12 h-12 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-primary inline-flex items-center justify-center">
+            <span class="material-symbols-outlined text-headline-md">search_off</span>
+          </span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">No matching services found</h2>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-sm">Try another keyword, broaden your city filter, or reset all active filters.</p>
+          </div>
+          <button type="button" id="reset-empty-state-btn" class="rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-md py-gutter-xs-plus font-label text-label-md" data-design-text-token="label-md">
+            Reset Search &amp; Filters
+          </button>
+        </div>
+      </section>
+
+      <div id="services-sections" class="flex flex-col gap-section">
+
+        <!-- 3. Trending Services -->
+        <section class="flex flex-col gap-gutter-sm">
+          <div class="px-page-margin flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Trending Services</h2>
+            <button type="button" class="font-label text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">See All</button>
+          </div>
+          <div class="flex gap-gutter-sm overflow-x-auto no-scrollbar px-page-margin">
+            <article class="service-card shrink-0 w-64 rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm overflow-hidden flex flex-col" data-search="industrial cnc machining gill precision ludhiana">
+              <div class="relative h-36 bg-light-surface-container dark:bg-dark-surface-container-low">
+                <img src="images/image_2.png" alt="Industrial CNC Precision Machining" class="w-full h-full object-cover">
+                <span class="absolute top-2.5 left-2.5 inline-flex items-center gap-gutter-xs rounded-full bg-light-tertiary dark:bg-dark-tertiary text-light-on-tertiary dark:text-dark-on-tertiary px-gutter-xs-plus py-0.5 font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-body-sm">trending_up</span>
+                  <span>Trending</span>
+                </span>
+                <button type="button" aria-label="Save service" class="save-toggle absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface shadow-sm inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md">bookmark_border</span>
+                </button>
+              </div>
+              <div class="p-gutter-sm flex flex-col gap-gutter-xs-plus flex-1 justify-between">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">5-Axis CNC Precision Machining</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="body-sm">Gill Precision Works · Ludhiana</p>
+                </div>
+                <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+                  <div class="inline-flex items-center gap-gutter-xs text-light-on-surface dark:text-dark-on-surface">
+                    <span class="material-symbols-outlined text-body-md text-light-tertiary dark:text-dark-tertiary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                    <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">4.9</span>
+                    <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">(128)</span>
+                  </div>
+                  <button type="button" class="enquire-btn rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">Enquire</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="service-card shrink-0 w-64 rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm overflow-hidden flex flex-col" data-search="gst taxation audit chartered accountant sharma associates ludhiana">
+              <div class="relative h-36 bg-light-surface-container dark:bg-dark-surface-container-low">
+                <img src="images/image_3.png" alt="GST Compliance and Tax Advisory" class="w-full h-full object-cover">
+                <span class="absolute top-2.5 left-2.5 inline-flex items-center gap-gutter-xs rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container px-gutter-xs-plus py-0.5 font-label text-label-sm" data-design-text-token="label-sm">Available Now</span>
+                <button type="button" aria-label="Save service" class="save-toggle absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface shadow-sm inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md">bookmark_border</span>
+                </button>
+              </div>
+              <div class="p-gutter-sm flex flex-col gap-gutter-xs-plus flex-1 justify-between">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">GST Audit &amp; Corporate Tax Filing</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="body-sm">Sharma &amp; Co. CA · Ludhiana</p>
+                </div>
+                <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+                  <div class="inline-flex items-center gap-gutter-xs text-light-on-surface dark:text-dark-on-surface">
+                    <span class="material-symbols-outlined text-body-md text-light-tertiary dark:text-dark-tertiary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                    <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">4.8</span>
+                    <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">(94)</span>
+                  </div>
+                  <button type="button" class="enquire-btn rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">Enquire</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="service-card shrink-0 w-64 rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm overflow-hidden flex flex-col" data-search="digital marketing seo software agency pixelcraft chandigarh">
+              <div class="relative h-36 bg-light-surface-container dark:bg-dark-surface-container-low">
+                <img src="images/image_4.png" alt="Performance Marketing and Web App Studio" class="w-full h-full object-cover">
+                <span class="absolute top-2.5 left-2.5 inline-flex items-center gap-gutter-xs rounded-full bg-light-tertiary dark:bg-dark-tertiary text-light-on-tertiary dark:text-dark-on-tertiary px-gutter-xs-plus py-0.5 font-label text-label-sm" data-design-text-token="label-sm">
+                  <span class="material-symbols-outlined text-body-sm">trending_up</span>
+                  <span>Trending</span>
+                </span>
+                <button type="button" aria-label="Save service" class="save-toggle absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface shadow-sm inline-flex items-center justify-center">
+                  <span class="material-symbols-outlined text-title-md">bookmark_border</span>
+                </button>
+              </div>
+              <div class="p-gutter-sm flex flex-col gap-gutter-xs-plus flex-1 justify-between">
+                <div class="flex flex-col gap-gutter-xs">
+                  <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-md">B2B Growth &amp; App Development</h3>
+                  <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="body-sm">PixelCraft Studio · Chandigarh</p>
+                </div>
+                <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+                  <div class="inline-flex items-center gap-gutter-xs text-light-on-surface dark:text-dark-on-surface">
+                    <span class="material-symbols-outlined text-body-md text-light-tertiary dark:text-dark-tertiary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>
+                    <span class="font-label text-label-md tabular-nums" data-design-text-token="label-md">4.9</span>
+                    <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">(76)</span>
+                  </div>
+                  <button type="button" class="enquire-btn rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">Enquire</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 5. Service Categories (4-Column Grid) -->
+        <section class="px-page-margin flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Service Categories</h2>
+            <button type="button" class="font-label text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">View All</button>
+          </div>
+          <div class="grid grid-cols-4 gap-gutter-sm">
+            <button type="button" class="cat-btn flex flex-col items-center gap-gutter-xs text-center">
+              <span class="w-12 h-12 rounded-lg bg-pastel-services dark:bg-dark-surface-container text-light-primary dark:text-dark-primary inline-flex items-center justify-center"><span class="material-symbols-outlined text-headline-md">home_repair_service</span></span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface leading-tight" data-design-text-token="label-sm">Home Repair</span>
+            </button>
+            <button type="button" class="cat-btn flex flex-col items-center gap-gutter-xs text-center">
+              <span class="w-12 h-12 rounded-lg bg-pastel-offers dark:bg-dark-surface-container text-light-tertiary dark:text-dark-tertiary inline-flex items-center justify-center"><span class="material-symbols-outlined text-headline-md">electrical_services</span></span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface leading-tight" data-design-text-token="label-sm">Electrical</span>
+            </button>
+            <button type="button" class="cat-btn flex flex-col items-center gap-gutter-xs text-center">
+              <span class="w-12 h-12 rounded-lg bg-pastel-products dark:bg-dark-surface-container text-light-primary dark:text-dark-primary inline-flex items-center justify-center"><span class="material-symbols-outlined text-headline-md">plumbing</span></span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface leading-tight" data-design-text-token="label-sm">Plumbing</span>
+            </button>
+            <button type="button" class="cat-btn flex flex-col items-center gap-gutter-xs text-center">
+              <span class="w-12 h-12 rounded-lg bg-pastel-professionals dark:bg-dark-surface-container text-light-primary dark:text-dark-primary inline-flex items-center justify-center"><span class="material-symbols-outlined text-headline-md">cleaning_services</span></span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface leading-tight" data-design-text-token="label-sm">Cleaning</span>
+            </button>
+            <button type="button" class="cat-btn flex flex-col items-center gap-gutter-xs text-center">
+              <span class="w-12 h-12 rounded-lg bg-pastel-community dark:bg-dark-surface-container text-light-tertiary dark:text-dark-tertiary inline-flex items-center justify-center"><span class="material-symbols-outlined text-headline-md">spa</span></span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface leading-tight" data-design-text-token="label-sm">Beauty &amp; Salon</span>
+            </button>
+            <button type="button" class="cat-btn flex flex-col items-center gap-gutter-xs text-center">
+              <span class="w-12 h-12 rounded-lg bg-pastel-manufacturers dark:bg-dark-surface-container text-light-tertiary dark:text-dark-tertiary inline-flex items-center justify-center"><span class="material-symbols-outlined text-headline-md">medical_services</span></span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface leading-tight" data-design-text-token="label-sm">Healthcare</span>
+            </button>
+            <button type="button" class="cat-btn flex flex-col items-center gap-gutter-xs text-center">
+              <span class="w-12 h-12 rounded-lg bg-pastel-businesses dark:bg-dark-surface-container text-light-primary dark:text-dark-primary inline-flex items-center justify-center"><span class="material-symbols-outlined text-headline-md">school</span></span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface leading-tight" data-design-text-token="label-sm">Education</span>
+            </button>
+            <button type="button" class="cat-btn flex flex-col items-center gap-gutter-xs text-center">
+              <span class="w-12 h-12 rounded-lg bg-pastel-suppliers dark:bg-dark-surface-container text-light-primary dark:text-dark-primary inline-flex items-center justify-center"><span class="material-symbols-outlined text-headline-md">gavel</span></span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface leading-tight" data-design-text-token="label-sm">Legal Services</span>
+            </button>
+            <button type="button" class="cat-btn flex flex-col items-center gap-gutter-xs text-center">
+              <span class="w-12 h-12 rounded-lg bg-pastel-professionals dark:bg-dark-surface-container text-light-primary dark:text-dark-primary inline-flex items-center justify-center"><span class="material-symbols-outlined text-headline-md">calculate</span></span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface leading-tight" data-design-text-token="label-sm">Accounting</span>
+            </button>
+            <button type="button" class="cat-btn flex flex-col items-center gap-gutter-xs text-center">
+              <span class="w-12 h-12 rounded-lg bg-pastel-offers dark:bg-dark-surface-container text-light-tertiary dark:text-dark-tertiary inline-flex items-center justify-center"><span class="material-symbols-outlined text-headline-md">campaign</span></span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface leading-tight" data-design-text-token="label-sm">Digital Marketing</span>
+            </button>
+            <button type="button" class="cat-btn flex flex-col items-center gap-gutter-xs text-center">
+              <span class="w-12 h-12 rounded-lg bg-pastel-products dark:bg-dark-surface-container text-light-primary dark:text-dark-primary inline-flex items-center justify-center"><span class="material-symbols-outlined text-headline-md">memory</span></span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface leading-tight" data-design-text-token="label-sm">IT &amp; Tech</span>
+            </button>
+            <button type="button" class="cat-btn flex flex-col items-center gap-gutter-xs text-center">
+              <span class="w-12 h-12 rounded-lg bg-pastel-services dark:bg-dark-surface-container text-light-primary dark:text-dark-primary inline-flex items-center justify-center"><span class="material-symbols-outlined text-headline-md">construction</span></span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface leading-tight" data-design-text-token="label-sm">Construction</span>
+            </button>
+            <button type="button" class="cat-btn flex flex-col items-center gap-gutter-xs text-center">
+              <span class="w-12 h-12 rounded-lg bg-pastel-businesses dark:bg-dark-surface-container text-light-primary dark:text-dark-primary inline-flex items-center justify-center"><span class="material-symbols-outlined text-headline-md">directions_car</span></span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface leading-tight" data-design-text-token="label-sm">Automotive</span>
+            </button>
+            <button type="button" class="cat-btn flex flex-col items-center gap-gutter-xs text-center">
+              <span class="w-12 h-12 rounded-lg bg-pastel-community dark:bg-dark-surface-container text-light-tertiary dark:text-dark-tertiary inline-flex items-center justify-center"><span class="material-symbols-outlined text-headline-md">photo_camera</span></span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface leading-tight" data-design-text-token="label-sm">Photography</span>
+            </button>
+            <button type="button" class="cat-btn flex flex-col items-center gap-gutter-xs text-center">
+              <span class="w-12 h-12 rounded-lg bg-pastel-manufacturers dark:bg-dark-surface-container text-light-tertiary dark:text-dark-tertiary inline-flex items-center justify-center"><span class="material-symbols-outlined text-headline-md">celebration</span></span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface leading-tight" data-design-text-token="label-sm">Events</span>
+            </button>
+            <button type="button" class="cat-btn flex flex-col items-center gap-gutter-xs text-center">
+              <span class="w-12 h-12 rounded-lg bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface-variant dark:text-dark-on-surface-variant inline-flex items-center justify-center"><span class="material-symbols-outlined text-headline-md">grid_view</span></span>
+              <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface leading-tight" data-design-text-token="label-sm">More</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 6. Services Near You -->
+        <section class="px-page-margin flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <div class="flex flex-col">
+              <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Services Near You</h2>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">In Ludhiana, Punjab</span>
+            </div>
+            <button type="button" class="font-label text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">See All</button>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <article class="service-card rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm overflow-hidden flex flex-col" data-search="electrician panel repair voltcare ludhiana">
+              <div class="relative h-28 bg-light-surface-container dark:bg-dark-surface-container-low">
+                <img src="images/image_5.png" alt="Licensed Electrician" class="w-full h-full object-cover">
+                <span class="absolute bottom-2 left-2 rounded-full bg-light-surface dark:bg-dark-surface px-gutter-xs-plus py-0.5 font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-sm">1.2 km</span>
+              </div>
+              <div class="p-gutter-sm flex flex-col gap-gutter-xs flex-1 justify-between">
+                <div class="flex flex-col gap-0.5">
+                  <h3 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-sm">Smart Panel &amp; Wiring</h3>
+                  <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="label-sm">VoltCare Electricals · Sarabha Nagar</p>
+                </div>
+                <div class="flex items-center justify-between pt-gutter-xs">
+                  <span class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-sm">From ₹399</span>
+                  <button type="button" class="enquire-btn font-label text-label-sm text-light-tertiary dark:text-dark-tertiary" data-design-text-token="label-sm">Book</button>
+                </div>
+              </div>
+            </article>
+
+            <article class="service-card rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm overflow-hidden flex flex-col" data-search="deep home cleaning sparklepro model town ludhiana">
+              <div class="relative h-28 bg-light-surface-container dark:bg-dark-surface-container-low">
+                <img src="images/image_6.png" alt="Deep Kitchen and Home Cleaning" class="w-full h-full object-cover">
+                <span class="absolute bottom-2 left-2 rounded-full bg-light-surface dark:bg-dark-surface px-gutter-xs-plus py-0.5 font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-sm">2.4 km</span>
+              </div>
+              <div class="p-gutter-sm flex flex-col gap-gutter-xs flex-1 justify-between">
+                <div class="flex flex-col gap-0.5">
+                  <h3 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-sm">Deep Home Sanitization</h3>
+                  <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="label-sm">SparklePro Crew · Model Town</p>
+                </div>
+                <div class="flex items-center justify-between pt-gutter-xs">
+                  <span class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-sm">From ₹999</span>
+                  <button type="button" class="enquire-btn font-label text-label-sm text-light-tertiary dark:text-dark-tertiary" data-design-text-token="label-sm">Book</button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 7. Popular Service Providers -->
+        <section class="flex flex-col gap-gutter-sm">
+          <div class="px-page-margin flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Popular Service Providers</h2>
+            <button type="button" class="font-label text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">View All</button>
+          </div>
+          <div class="flex gap-gutter-sm overflow-x-auto no-scrollbar px-page-margin">
+            <article class="service-card shrink-0 w-72 rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm p-gutter-sm flex items-center gap-gutter-sm" data-search="aura studio salon beauty spa ludhiana verified">
+              <img src="images/image_7.png" alt="Aura Studio Salon" class="w-16 h-16 rounded-md object-cover shrink-0">
+              <div class="flex flex-col min-w-0 flex-1 gap-0.5">
+                <div class="flex items-center gap-gutter-xs">
+                  <h3 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-sm">Aura Studio &amp; Salon</h3>
+                  <span class="material-symbols-outlined text-body-md text-light-primary dark:text-dark-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" title="Verified Provider">verified</span>
+                </div>
+                <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="label-sm">Beauty &amp; Wellness · BRS Nagar</span>
+                <div class="flex items-center gap-gutter-xs-plus pt-0.5">
+                  <span class="inline-flex items-center gap-0.5 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums"><span class="material-symbols-outlined text-body-sm text-light-tertiary dark:text-dark-tertiary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>4.9</span>
+                  <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Open Now</span>
+                </div>
+              </div>
+            </article>
+
+            <article class="service-card shrink-0 w-72 rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm p-gutter-sm flex items-center gap-gutter-sm" data-search="studio archcraft interior design architecture ludhiana verified">
+              <img src="images/image_8.png" alt="Studio ArchCraft Interiors" class="w-16 h-16 rounded-md object-cover shrink-0">
+              <div class="flex flex-col min-w-0 flex-1 gap-0.5">
+                <div class="flex items-center gap-gutter-xs">
+                  <h3 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-sm">Studio ArchCraft</h3>
+                  <span class="material-symbols-outlined text-body-md text-light-primary dark:text-dark-primary shrink-0" style="font-variation-settings: &#39;FILL&#39; 1;" title="Verified Provider">verified</span>
+                </div>
+                <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="label-sm">Architects &amp; Interiors · Civil Lines</span>
+                <div class="flex items-center gap-gutter-xs-plus pt-0.5">
+                  <span class="inline-flex items-center gap-0.5 font-label text-label-sm text-light-on-surface dark:text-dark-on-surface tabular-nums"><span class="material-symbols-outlined text-body-sm text-light-tertiary dark:text-dark-tertiary" style="font-variation-settings: &#39;FILL&#39; 1;">star</span>4.8</span>
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">42 Projects</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 8. Newly Added Services -->
+        <section class="flex flex-col gap-gutter-sm">
+          <div class="px-page-margin flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Newly Added Services</h2>
+            <button type="button" class="font-label text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">See All</button>
+          </div>
+          <div class="flex gap-gutter-sm overflow-x-auto no-scrollbar px-page-margin">
+            <article class="service-card shrink-0 w-56 rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm overflow-hidden flex flex-col" data-search="custom freight export logistics globalport ludhiana">
+              <div class="relative h-28 bg-light-surface-container dark:bg-dark-surface-container-low">
+                <img src="images/image_9.png" alt="Export Freight Clearance" class="w-full h-full object-cover">
+                <span class="absolute top-2 left-2 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-xs-plus py-0.5 font-label text-label-sm" data-design-text-token="label-sm">New</span>
+              </div>
+              <div class="p-gutter-sm flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-sm">EU &amp; UAE Export Clearance</h3>
+                <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="label-sm">GlobalPort Logistics · Focal Point</p>
+                <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Custom Quote</span>
+              </div>
+            </article>
+
+            <article class="service-card shrink-0 w-56 rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm overflow-hidden flex flex-col" data-search="ev charger installation solar inverter technician">
+              <div class="relative h-28 bg-light-surface-container dark:bg-dark-surface-container-low">
+                <img src="images/image_10.png" alt="Solar and EV Setup" class="w-full h-full object-cover">
+                <span class="absolute top-2 left-2 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-xs-plus py-0.5 font-label text-label-sm" data-design-text-token="label-sm">New</span>
+              </div>
+              <div class="p-gutter-sm flex flex-col gap-gutter-xs">
+                <h3 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-sm">Solar &amp; EV Charger Setup</h3>
+                <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="label-sm">SunGrid Engineers · Jalandhar</p>
+                <span class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-sm">From ₹2,499</span>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- 9. Professional Services -->
+        <section class="px-page-margin flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <div class="flex flex-col">
+              <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Professional Services</h2>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">CAs, Lawyers, Architects, Engineers &amp; Advisors</span>
+            </div>
+            <button type="button" class="font-label text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">See All</button>
+          </div>
+          <div class="flex flex-wrap gap-gutter-xs-plus">
+            <span class="rounded-full bg-pastel-professionals dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">Chartered Accountants</span>
+            <span class="rounded-full bg-pastel-professionals dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">Consultants</span>
+            <span class="rounded-full bg-pastel-professionals dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">Lawyers</span>
+            <span class="rounded-full bg-pastel-professionals dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">Architects</span>
+            <span class="rounded-full bg-pastel-professionals dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">Engineers</span>
+            <span class="rounded-full bg-pastel-professionals dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">Digital Agencies</span>
+            <span class="rounded-full bg-pastel-professionals dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">Business Advisors</span>
+          </div>
+          <div class="flex flex-col gap-gutter-sm">
+            <article class="service-card rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-sm" data-search="corporate legal trademark lawyers kapoor legal associates">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="w-11 h-11 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-primary inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined">gavel</span>
+                </span>
+                <div class="flex flex-col min-w-0">
+                  <h3 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-sm">Commercial Contracts &amp; IP Law</h3>
+                  <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="label-sm">Kapoor Legal Associates · Delhi NCR</p>
+                </div>
+              </div>
+              <button type="button" class="enquire-btn shrink-0 rounded-full border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">Consult</button>
+            </article>
+
+            <article class="service-card rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex items-center justify-between gap-gutter-sm" data-search="structural engineering industrial plant consultants">
+              <div class="flex items-center gap-gutter-sm min-w-0">
+                <span class="w-11 h-11 rounded-md bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-tertiary dark:text-dark-tertiary inline-flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined">architecture</span>
+                </span>
+                <div class="flex flex-col min-w-0">
+                  <h3 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-sm">Factory &amp; Structural Design</h3>
+                  <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate" data-design-text-token="label-sm">Bhatia Civil Engineers · Ludhiana</p>
+                </div>
+              </div>
+              <button type="button" class="enquire-btn shrink-0 rounded-full border border-light-primary dark:border-dark-primary text-light-primary dark:text-dark-primary px-gutter-sm py-gutter-xs font-label text-label-sm" data-design-text-token="label-sm">Consult</button>
+            </article>
+          </div>
+        </section>
+
+        <!-- 10. Home & Local Services -->
+        <section class="px-page-margin flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <div class="flex flex-col">
+              <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Home &amp; Local Services</h2>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Electricians, Plumbers, Mechanics &amp; Designers</span>
+            </div>
+            <button type="button" class="font-label text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">See All</button>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-xs-plus">
+            <button type="button" class="local-tile rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex flex-col items-start gap-gutter-xs text-left">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary">bolt</span>
+              <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Electricians</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">48 pros</span>
+            </button>
+            <button type="button" class="local-tile rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex flex-col items-start gap-gutter-xs text-left">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary">plumbing</span>
+              <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Plumbers</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">36 pros</span>
+            </button>
+            <button type="button" class="local-tile rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex flex-col items-start gap-gutter-xs text-left">
+              <span class="material-symbols-outlined text-light-tertiary dark:text-dark-tertiary">build</span>
+              <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Mechanics</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">29 pros</span>
+            </button>
+            <button type="button" class="local-tile rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex flex-col items-start gap-gutter-xs text-left">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary">cleaning_services</span>
+              <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Cleaners</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">54 pros</span>
+            </button>
+            <button type="button" class="local-tile rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex flex-col items-start gap-gutter-xs text-left">
+              <span class="material-symbols-outlined text-light-tertiary dark:text-dark-tertiary">handyman</span>
+              <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Repair Pros</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">62 pros</span>
+            </button>
+            <button type="button" class="local-tile rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex flex-col items-start gap-gutter-xs text-left">
+              <span class="material-symbols-outlined text-light-primary dark:text-dark-primary">chair</span>
+              <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Interiors</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="label-sm">21 pros</span>
+            </button>
+          </div>
+        </section>
+
+        <!-- 11. Business Services (B2B & Enterprise) -->
+        <section class="px-page-margin flex flex-col gap-gutter-sm">
+          <div class="flex items-center justify-between">
+            <div class="flex flex-col">
+              <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Business Services</h2>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Accounting, GST, Software, Marketing &amp; Export</span>
+            </div>
+            <button type="button" class="font-label text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">Explore B2B</button>
+          </div>
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <article class="service-card rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex flex-col gap-gutter-xs-plus" data-search="accounting taxation gst company registration">
+              <div class="flex items-center justify-between">
+                <span class="w-9 h-9 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-primary inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md">receipt_long</span></span>
+                <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Tax &amp; GST</span>
+              </div>
+              <h3 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Company Reg. &amp; GST</h3>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Incorporation, monthly GST returns &amp; compliance.</p>
+            </article>
+
+            <article class="service-card rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex flex-col gap-gutter-xs-plus" data-search="software development erp cloud marketing">
+              <div class="flex items-center justify-between">
+                <span class="w-9 h-9 rounded-md bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-tertiary dark:text-dark-tertiary inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md">code</span></span>
+                <span class="font-label text-label-sm text-light-tertiary dark:text-dark-tertiary" data-design-text-token="label-sm">Tech &amp; Growth</span>
+              </div>
+              <h3 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Software &amp; Marketing</h3>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Custom ERP, mobile apps &amp; performance ads.</p>
+            </article>
+
+            <article class="service-card rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex flex-col gap-gutter-xs-plus" data-search="logistics freight transport warehousing">
+              <div class="flex items-center justify-between">
+                <span class="w-9 h-9 rounded-md bg-light-primary-container dark:bg-dark-primary-container text-light-primary dark:text-dark-primary inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md">local_shipping</span></span>
+                <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Supply Chain</span>
+              </div>
+              <h3 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Domestic Logistics</h3>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">FTL/PTL freight, cold chain &amp; warehousing.</p>
+            </article>
+
+            <article class="service-card rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex flex-col gap-gutter-xs-plus" data-search="export import assistance customs documentation">
+              <div class="flex items-center justify-between">
+                <span class="w-9 h-9 rounded-md bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-tertiary dark:text-dark-tertiary inline-flex items-center justify-center"><span class="material-symbols-outlined text-title-md">public</span></span>
+                <span class="font-label text-label-sm text-light-tertiary dark:text-dark-tertiary" data-design-text-token="label-sm">Global Trade</span>
+              </div>
+              <h3 class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-sm">Export / Import Desk</h3>
+              <p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">IEC licensing, customs &amp; letter of credit help.</p>
+            </article>
+          </div>
+        </section>
+
+        <!-- 12. Recently Viewed Services -->
+        <section class="flex flex-col gap-gutter-sm">
+          <div class="px-page-margin flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Recently Viewed</h2>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" id="clear-history-btn" class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-sm">Clear History</button>
+              <button type="button" class="font-label text-label-md text-light-primary dark:text-dark-primary" data-design-text-token="label-md">View All</button>
+            </div>
+          </div>
+          <div id="history-carousel" class="flex gap-gutter-sm overflow-x-auto no-scrollbar px-page-margin">
+            <article class="shrink-0 w-44 rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xs-plus flex flex-col gap-gutter-xs">
+              <img src="images/image_5.png" alt="VoltCare Electricals" class="w-full h-24 rounded-md object-cover">
+              <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-sm">Smart Panel Repair</span>
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary tabular-nums" data-design-text-token="label-sm">From ₹399</span>
+            </article>
+            <article class="shrink-0 w-44 rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xs-plus flex flex-col gap-gutter-xs">
+              <img src="images/image_3.png" alt="Sharma &amp; Co. CA" class="w-full h-24 rounded-md object-cover">
+              <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-sm">GST Audit Filing</span>
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">₹2,500 / filing</span>
+            </article>
+            <article class="shrink-0 w-44 rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xs-plus flex flex-col gap-gutter-xs">
+              <img src="images/image_4.png" alt="PixelCraft Studio" class="w-full h-24 rounded-md object-cover">
+              <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-sm">B2B Growth Studio</span>
+              <span class="font-label text-label-sm text-light-primary dark:text-dark-primary" data-design-text-token="label-sm">Custom Quote</span>
+            </article>
+          </div>
+          <p id="history-empty" hidden class="px-page-margin font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-sm">Recently viewed services cleared.</p>
+        </section>
+
+        <!-- 13. Saved Services -->
+        <section id="saved-services" class="px-page-margin">
+          <div class="rounded-lg bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container dark:text-dark-on-primary-container p-gutter-md flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm min-w-0">
+              <span class="w-10 h-10 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary inline-flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined">bookmark</span>
+              </span>
+              <div class="flex flex-col min-w-0">
+                <h2 class="font-title text-title-md truncate" data-design-text-token="title-md">Saved Services (4)</h2>
+                <p class="font-body text-body-sm opacity-90 truncate" data-design-text-token="body-sm">Your shortlisted pros &amp; quotes</p>
+              </div>
+            </div>
+            <button type="button" class="shrink-0 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-md py-gutter-xs-plus font-label text-label-md" data-design-text-token="label-md">
+              View Saved
+            </button>
+          </div>
+        </section>
+
+      </div>
+
+    </main>
+
+    <!-- Global Bottom Navigation Bar -->
+    <nav aria-label="Primary navigation" class="fixed bottom-0 left-0 right-0 z-40 max-w-md mx-auto bg-light-surface dark:bg-dark-surface border-t border-light-outline-variant dark:border-dark-outline-variant px-gutter-sm py-gutter-xs-plus flex items-center justify-around">
+      <a href="../twimzi-home/TwimziHome.html" class="nav-tab flex flex-col items-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-md">home</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Home</span>
+      </a>
+      <button type="button" class="nav-tab flex flex-col items-center gap-0.5 text-light-primary dark:text-dark-primary" aria-current="page">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;">explore</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Explore</span>
+      </button>
+      <button type="button" id="create-nav-btn" aria-label="Create content" class="flex flex-col items-center -mt-5">
+        <span class="w-12 h-12 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary shadow-md flex items-center justify-center">
+          <span class="material-symbols-outlined text-headline-md">add</span>
+        </span>
+        <span class="font-label text-label-sm text-light-on-surface dark:text-dark-on-surface mt-0.5" data-design-text-token="label-sm">Create</span>
+      </button>
+      <a href="#saved-services" class="nav-tab flex flex-col items-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-md">bookmark</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">Saved</span>
+      </a>
+      <button type="button" id="more-nav-btn" class="nav-tab flex flex-col items-center gap-0.5 text-light-on-surface-variant dark:text-dark-on-surface-variant">
+        <span class="material-symbols-outlined text-headline-md">menu</span>
+        <span class="font-label text-label-sm" data-design-text-token="label-sm">More</span>
+      </button>
+    </nav>
+
+    <!-- 14. Comprehensive Service Filters Bottom Sheet -->
+    <div id="filter-sheet" hidden class="fixed inset-0 z-50 max-w-md mx-auto bg-brand-ink/50 flex items-end">
+      <div class="w-full max-h-[751px] overflow-y-auto rounded-t-xl bg-light-surface dark:bg-dark-surface p-gutter-lg flex flex-col gap-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant" data-stitch-vh="max-h-[751px]===max-h-[85vh]">
+        <div class="flex items-center justify-between">
+          <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Filter Services</h3>
+          <button type="button" data-close-sheet="filter-sheet" aria-label="Close filters" class="text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Sort By</span>
+          <div class="flex flex-wrap gap-gutter-xs-plus">
+            <button type="button" class="rounded-full bg-light-primary text-light-on-primary px-gutter-sm py-gutter-xs font-label text-label-sm">Relevance</button>
+            <button type="button" class="rounded-full bg-light-surface-container dark:bg-dark-surface-container px-gutter-sm py-gutter-xs font-label text-label-sm">Popularity</button>
+            <button type="button" class="rounded-full bg-light-surface-container dark:bg-dark-surface-container px-gutter-sm py-gutter-xs font-label text-label-sm">Newest</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Category</span>
+            <select class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm">
+              <option>All Categories</option>
+              <option>Home &amp; Local Services</option>
+              <option>Professional Services</option>
+              <option>Business &amp; B2B</option>
+              <option>IT &amp; Digital</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Service Provider</span>
+            <select class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm">
+              <option>All Providers</option>
+              <option>Verified Agencies</option>
+              <option>Independent Pros</option>
+              <option>B2B Consultants</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Country</span>
+            <select class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm">
+              <option>India</option>
+              <option>United Arab Emirates</option>
+              <option>United Kingdom</option>
+              <option>Worldwide</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">City</span>
+            <select class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm">
+              <option>Ludhiana</option>
+              <option>Chandigarh</option>
+              <option>Jalandhar</option>
+              <option>Delhi NCR</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Minimum Rating</span>
+            <select class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm">
+              <option>Any Rating</option>
+              <option>4.5+ Stars</option>
+              <option>4.0+ Stars</option>
+            </select>
+          </label>
+          <label class="flex flex-col gap-gutter-xs">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Max Budget (₹)</span>
+            <input type="number" placeholder="Optional" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm">
+          </label>
+        </div>
+
+        <label class="flex items-center justify-between py-gutter-xs">
+          <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface">Available Now Only</span>
+          <input type="checkbox" class="rounded text-light-primary focus:ring-light-primary">
+        </label>
+
+        <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs">
+          <button type="button" data-close-sheet="filter-sheet" class="rounded-full bg-light-surface-container dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface py-gutter-sm font-label text-label-lg">Reset</button>
+          <button type="button" data-close-sheet="filter-sheet" class="rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary py-gutter-sm font-label text-label-lg">Apply Filters</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Create Action Bottom Sheet -->
+    <div id="create-sheet" hidden class="fixed inset-0 z-50 max-w-md mx-auto bg-brand-ink/50 flex items-end">
+      <div class="w-full rounded-t-xl bg-light-surface dark:bg-dark-surface p-gutter-lg flex flex-col gap-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center justify-between">
+          <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">Create on Twimzi</h3>
+          <button type="button" data-close-sheet="create-sheet" aria-label="Close create sheet" class="text-light-on-surface-variant dark:text-dark-on-surface-variant">
+            <span class="material-symbols-outlined">close</span>
+          </button>
+        </div>
+        <div class="flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <button type="button" data-close-sheet="create-sheet" class="py-gutter-sm flex items-center gap-gutter-sm text-left"><span class="material-symbols-outlined text-light-primary dark:text-dark-primary">post_add</span><span class="font-title text-title-md">Create Post</span></button>
+          <button type="button" data-close-sheet="create-sheet" class="py-gutter-sm flex items-center gap-gutter-sm text-left"><span class="material-symbols-outlined text-light-tertiary dark:text-dark-tertiary">add_circle</span><span class="font-title text-title-md">Add Story</span></button>
+          <button type="button" data-close-sheet="create-sheet" class="py-gutter-sm flex items-center gap-gutter-sm text-left"><span class="material-symbols-outlined text-light-primary dark:text-dark-primary">inventory_2</span><span class="font-title text-title-md">Add Product</span></button>
+          <button type="button" data-close-sheet="create-sheet" class="py-gutter-sm flex items-center gap-gutter-sm text-left"><span class="material-symbols-outlined text-light-primary dark:text-dark-primary">build</span><span class="font-title text-title-md">Add Service</span></button>
+          <button type="button" data-close-sheet="create-sheet" class="py-gutter-sm flex items-center gap-gutter-sm text-left"><span class="material-symbols-outlined text-light-tertiary dark:text-dark-tertiary">local_offer</span><span class="font-title text-title-md">Publish Offer</span></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- More Menu Sheet -->
+    <div id="more-sheet" hidden class="fixed inset-0 z-50 max-w-md mx-auto bg-brand-ink/50 flex items-end">
+      <div class="w-full max-h-[751px] overflow-y-auto rounded-t-xl bg-light-surface dark:bg-dark-surface p-gutter-lg flex flex-col gap-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant" data-stitch-vh="max-h-[751px]===max-h-[85vh]">
+        <div class="flex items-center justify-between">
+          <h3 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-lg">More</h3>
+          <div class="flex items-center gap-gutter-sm">
+            <button type="button" id="theme-toggle-btn" class="inline-flex items-center gap-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container px-gutter-sm py-gutter-xs font-label text-label-sm text-light-on-surface dark:text-dark-on-surface">
+              <span class="material-symbols-outlined text-body-md">dark_mode</span>
+              <span id="theme-toggle-label">Dark Mode</span>
+            </button>
+            <button type="button" data-close-sheet="more-sheet" aria-label="Close more menu" class="text-light-on-surface-variant dark:text-dark-on-surface-variant">
+              <span class="material-symbols-outlined">close</span>
+            </button>
+          </div>
+        </div>
+        <div class="flex flex-col divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <button type="button" class="py-gutter-xs-plus flex items-center gap-gutter-sm text-left"><span class="material-symbols-outlined text-light-primary dark:text-dark-primary">person</span><span class="font-body text-body-md">My Profile</span></button>
+          <button type="button" class="py-gutter-xs-plus flex items-center gap-gutter-sm text-left"><span class="material-symbols-outlined text-light-primary dark:text-dark-primary">storefront</span><span class="font-body text-body-md">My Business Dashboard</span></button>
+          <button type="button" class="py-gutter-xs-plus flex items-center gap-gutter-sm text-left"><span class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant">build</span><span class="font-body text-body-md">My Services</span></button>
+          <button type="button" class="py-gutter-xs-plus flex items-center gap-gutter-sm text-left"><span class="material-symbols-outlined text-light-on-surface-variant dark:text-dark-on-surface-variant">settings</span><span class="font-body text-body-md">Settings</span></button>
+          <button type="button" class="py-gutter-xs-plus flex items-center gap-gutter-sm text-left text-light-error dark:text-dark-error"><span class="material-symbols-outlined">logout</span><span class="font-body text-body-md">Logout</span></button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const searchInput = document.getElementById('service-search-input');
+      const searchPanel = document.getElementById('service-search-suggestions');
+      const closeSearchBtn = document.getElementById('close-service-search');
+      const emptyState = document.getElementById('services-empty-state');
+      const sectionsWrap = document.getElementById('services-sections');
+      const resetEmptyBtn = document.getElementById('reset-empty-state-btn');
+
+      searchInput?.addEventListener('focus', () => {
+        if (searchPanel) searchPanel.hidden = false;
+        searchInput.setAttribute('aria-expanded', 'true');
+      });
+      closeSearchBtn?.addEventListener('click', () => {
+        if (searchPanel) searchPanel.hidden = true;
+        searchInput?.setAttribute('aria-expanded', 'false');
+      });
+
+      function runSearchFilter(query) {
+        const q = (query || '').trim().toLowerCase();
+        if (!q) {
+          if (emptyState) emptyState.hidden = true;
+          if (sectionsWrap) sectionsWrap.hidden = false;
+          return;
+        }
+        const cards = document.querySelectorAll('.service-card');
+        let matches = 0;
+        cards.forEach((card) => {
+          const hay = (card.dataset.search || card.textContent || '').toLowerCase();
+          if (hay.includes(q)) matches += 1;
+        });
+        if (matches === 0) {
+          if (emptyState) emptyState.hidden = false;
+          if (sectionsWrap) sectionsWrap.hidden = true;
+        } else {
+          if (emptyState) emptyState.hidden = true;
+          if (sectionsWrap) sectionsWrap.hidden = false;
+        }
+      }
+
+      searchInput?.addEventListener('input', (e) => runSearchFilter(e.target.value));
+      document.querySelectorAll('.suggestion-pill').forEach((pill) => {
+        pill.addEventListener('click', () => {
+          if (searchInput) {
+            searchInput.value = pill.textContent.trim();
+            runSearchFilter(searchInput.value);
+          }
+          if (searchPanel) searchPanel.hidden = true;
+        });
+      });
+      resetEmptyBtn?.addEventListener('click', () => {
+        if (searchInput) searchInput.value = '';
+        runSearchFilter('');
+      });
+
+      // Sheets
+      const filterBtn = document.getElementById('open-filter-btn');
+      const filterSheet = document.getElementById('filter-sheet');
+      const createBtn = document.getElementById('create-nav-btn');
+      const createSheet = document.getElementById('create-sheet');
+      const moreBtn = document.getElementById('more-nav-btn');
+      const moreSheet = document.getElementById('more-sheet');
+      const profileBtn = document.getElementById('profile-access-btn');
+
+      filterBtn?.addEventListener('click', () => { if (filterSheet) filterSheet.hidden = false; });
+      createBtn?.addEventListener('click', () => { if (createSheet) createSheet.hidden = false; });
+      moreBtn?.addEventListener('click', () => { if (moreSheet) moreSheet.hidden = false; });
+      profileBtn?.addEventListener('click', () => { if (moreSheet) moreSheet.hidden = false; });
+
+      document.querySelectorAll('[data-close-sheet]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.dataset.closeSheet);
+          if (target) target.hidden = true;
+        });
+      });
+
+      // Discovery chips active state
+      document.querySelectorAll('.disc-chip').forEach((chip) => {
+        chip.addEventListener('click', () => {
+          document.querySelectorAll('.disc-chip').forEach((c) => {
+            c.classList.remove('bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary');
+            c.classList.add('bg-light-surface-container-low', 'dark:bg-dark-surface-container', 'border', 'border-light-outline-variant', 'dark:border-dark-outline-variant', 'text-light-on-surface', 'dark:text-dark-on-surface');
+          });
+          chip.classList.add('bg-light-primary', 'dark:bg-dark-primary', 'text-light-on-primary', 'dark:text-dark-on-primary');
+          chip.classList.remove('bg-light-surface-container-low', 'dark:bg-dark-surface-container', 'border', 'border-light-outline-variant', 'dark:border-dark-outline-variant', 'text-light-on-surface', 'dark:text-dark-on-surface');
+        });
+      });
+
+      // Clear history
+      const clearBtn = document.getElementById('clear-history-btn');
+      const historyCarousel = document.getElementById('history-carousel');
+      const historyEmpty = document.getElementById('history-empty');
+      clearBtn?.addEventListener('click', () => {
+        if (historyCarousel) historyCarousel.hidden = true;
+        if (historyEmpty) historyEmpty.hidden = false;
+      });
+
+      // Save toggle
+      document.querySelectorAll('.save-toggle').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const icon = btn.querySelector('.material-symbols-outlined');
+          const active = btn.classList.toggle('text-light-primary');
+          if (icon) icon.textContent = active ? 'bookmark' : 'bookmark_border';
+        });
+      });
+
+      // Dark mode toggle
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      const themeLabel = document.getElementById('theme-toggle-label');
+      themeBtn?.addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        if (themeLabel) themeLabel.textContent = isDark ? 'Light Mode' : 'Dark Mode';
+      });
+    })();
+  </script>
+
+
+</body></html>

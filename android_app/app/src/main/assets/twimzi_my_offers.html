@@ -1,0 +1,355 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Twimzi — My Offers</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-teal': '#0D9488',
+        'brand-slate': '#F8FAFC',
+        'brand-accent': '#F97316',
+        'brand-ink': '#172033',
+        'brand-muted': '#64748B',
+        'teal-95': '#E6F7F5',
+        'teal-90': '#B3FFF3',
+        'accent-95': '#FFF1E6',
+        'accent-90': '#FFDBCA',
+        'pastel-products': '#E6F7F5',
+        'pastel-services': '#EAF2FF',
+        'pastel-offers': '#FFF1E6',
+        'pastel-manufacturers': '#EEF0FF',
+        'pastel-suppliers': '#E8F8F0',
+        'pastel-professionals': '#FEF6E6',
+        'pastel-businesses': '#FCECEF',
+        'pastel-community': '#F1F5F9',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#00685F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E6F7F5',
+        'light-on-primary-container': '#003732',
+        'light-secondary': '#3F6560',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C2EBE3',
+        'light-on-secondary-container': '#0E3632',
+        'light-tertiary': '#C2410C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFF1E6',
+        'light-on-tertiary-container': '#552100',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#172033',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172033',
+        'light-surface-variant': '#F8FAFC',
+        'light-on-surface-variant': '#475569',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#4CBCAF',
+        'dark-on-primary': '#003732',
+        'dark-primary-container': '#005049',
+        'dark-on-primary-container': '#B3FFF3',
+        'dark-secondary': '#A6CFC8',
+        'dark-on-secondary': '#0E3632',
+        'dark-secondary-container': '#274D48',
+        'dark-on-secondary-container': '#C2EBE3',
+        'dark-tertiary': '#FF8D4B',
+        'dark-on-tertiary': '#341100',
+        'dark-tertiary-container': '#783200',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1320',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0F172A',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-surface-container-lowest': '#090F1A',
+        'dark-surface-container-low': '#131C2E',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#283548',
+        'dark-surface-container-highest': '#334155',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#283548',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-xs-plus': '8px',
+        'gutter-sm': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '15px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container-low dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div id="app-shell" class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface dark:bg-dark-surface flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="sticky top-0 z-40 bg-light-surface dark:bg-dark-surface px-page-margin pt-gutter-xs-plus pb-gutter-xs flex items-center justify-between">
+      <span class="font-label text-label-md tabular-nums">9:41</span>
+      <div class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-body-md">signal_cellular_alt</span><span class="material-symbols-outlined text-body-md">wifi</span><span class="material-symbols-outlined text-body-md">battery_full</span></div>
+    </div>
+
+    <header class="sticky top-7 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../twimzi-business-dashboard/TwimziBusinessDashboard.html" aria-label="Back to Dashboard" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shrink-0"><span class="material-symbols-outlined text-title-lg">arrow_back</span></a>
+        <h1 class="font-headline text-title-lg truncate">My Offers</h1>
+      </div>
+      <a href="../twimzi-publish-offer/TwimziPublishOffer.html" class="rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-sm inline-flex items-center gap-gutter-xs shrink-0"><span class="material-symbols-outlined text-title-md">add</span><span>Publish Offer</span></a>
+    </header>
+
+    <main class="flex-1 flex flex-col gap-gutter-md pt-gutter-md">
+
+      <div class="flex items-center gap-gutter-xs-plus overflow-x-auto no-scrollbar px-page-margin">
+        <button type="button" data-offer-tab="all" class="offer-tab shrink-0 rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-md">All (4)</button>
+        <button type="button" data-offer-tab="active" class="offer-tab shrink-0 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-md">Active</button>
+        <button type="button" data-offer-tab="scheduled" class="offer-tab shrink-0 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-md">Scheduled</button>
+        <button type="button" data-offer-tab="expired" class="offer-tab shrink-0 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-md">Expired</button>
+        <button type="button" data-offer-tab="draft" class="offer-tab shrink-0 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-md">Draft</button>
+      </div>
+
+      <section id="my-offers-list" class="px-page-margin flex flex-col gap-gutter-sm">
+        <article data-status="active" class="my-offer-card rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm p-gutter-sm flex flex-col gap-gutter-sm">
+          <div class="flex gap-gutter-sm">
+            <img src="images/image_1.png" alt="Bulk CNC Discount" class="w-20 h-20 rounded-md object-cover shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col gap-1">
+              <div class="flex items-start justify-between gap-gutter-xs">
+                <h2 class="font-title text-title-sm truncate">15% Off Bulk EV Motor Housings</h2>
+                <span class="status-badge rounded-full bg-light-primary-container text-light-on-primary-container px-gutter-xs-plus py-0.5 font-label text-label-sm shrink-0">Active</span>
+              </div>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Code: EVBULK15 · Valid till 31 Jan</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">42 redemptions · 618 views</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <a href="../twimzi-publish-offer/TwimziPublishOffer.html" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Edit</a>
+            <div class="flex items-center gap-gutter-md">
+              <button type="button" class="toggle-offer-btn font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Pause</button>
+              <button type="button" class="delete-offer-btn font-label text-label-sm text-light-error dark:text-dark-error">Delete</button>
+            </div>
+          </div>
+        </article>
+
+        <article data-status="scheduled" class="my-offer-card rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm p-gutter-sm flex flex-col gap-gutter-sm">
+          <div class="flex gap-gutter-sm">
+            <img src="images/image_2.png" alt="New Year Trade Deal" class="w-20 h-20 rounded-md object-cover shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col gap-1">
+              <div class="flex items-start justify-between gap-gutter-xs">
+                <h2 class="font-title text-title-sm truncate">Flat ₹2,500 Off First Batch Order</h2>
+                <span class="status-badge rounded-full bg-light-tertiary-container text-light-on-tertiary-container px-gutter-xs-plus py-0.5 font-label text-label-sm shrink-0">Scheduled</span>
+              </div>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Starts 01 Jan · Ends 15 Jan</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Code: NEWYEAR2500</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <a href="../twimzi-publish-offer/TwimziPublishOffer.html" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Edit</a>
+            <div class="flex items-center gap-gutter-md">
+              <button type="button" class="toggle-offer-btn font-label text-label-sm text-light-primary dark:text-dark-primary">Publish Now</button>
+              <button type="button" class="delete-offer-btn font-label text-label-sm text-light-error dark:text-dark-error">Delete</button>
+            </div>
+          </div>
+        </article>
+
+        <article data-status="draft" class="my-offer-card rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm p-gutter-sm flex flex-col gap-gutter-sm">
+          <div class="flex gap-gutter-sm">
+            <img src="images/image_3.png" alt="Draft Offer" class="w-20 h-20 rounded-md object-cover shrink-0">
+            <div class="flex-1 min-w-0 flex flex-col gap-1">
+              <div class="flex items-start justify-between gap-gutter-xs">
+                <h2 class="font-title text-title-sm truncate">Free CAD Prototyping Consultation</h2>
+                <span class="status-badge rounded-full bg-light-surface-container dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-xs-plus py-0.5 font-label text-label-sm shrink-0">Draft</span>
+              </div>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">No validity dates set yet</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <a href="../twimzi-publish-offer/TwimziPublishOffer.html" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Continue Editing</a>
+            <div class="flex items-center gap-gutter-md">
+              <button type="button" class="toggle-offer-btn font-label text-label-sm text-light-primary dark:text-dark-primary">Publish</button>
+              <button type="button" class="delete-offer-btn font-label text-label-sm text-light-error dark:text-dark-error">Delete</button>
+            </div>
+          </div>
+        </article>
+
+        <article data-status="expired" class="my-offer-card rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm p-gutter-sm flex flex-col gap-gutter-sm">
+          <div class="flex gap-gutter-sm">
+            <img src="images/image_4.png" alt="Expired Offer" class="w-20 h-20 rounded-md object-cover shrink-0 opacity-70">
+            <div class="flex-1 min-w-0 flex flex-col gap-1">
+              <div class="flex items-start justify-between gap-gutter-xs">
+                <h2 class="font-title text-title-sm truncate">Festive Trade Fair 10% Rebate</h2>
+                <span class="status-badge rounded-full bg-light-surface-container dark:bg-dark-surface text-light-on-surface-variant dark:text-dark-on-surface-variant px-gutter-xs-plus py-0.5 font-label text-label-sm shrink-0">Expired</span>
+              </div>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Ended 15 Nov · 19 redemptions</span>
+            </div>
+          </div>
+          <div class="flex items-center justify-between pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+            <a href="../twimzi-publish-offer/TwimziPublishOffer.html" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Duplicate &amp; Relaunch</a>
+            <button type="button" class="delete-offer-btn font-label text-label-sm text-light-error dark:text-dark-error">Delete</button>
+          </div>
+        </article>
+      </section>
+
+      <div id="offers-empty" hidden class="px-page-margin py-gutter-lg flex flex-col items-center text-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-headline-md text-light-primary">local_offer</span>
+        <h2 class="font-title text-title-md">No Offers in This Tab</h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Create a new promotion to attract local and B2B buyers.</p>
+        <a href="../twimzi-publish-offer/TwimziPublishOffer.html" class="mt-gutter-xs rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs font-label text-label-sm">Publish Offer</a>
+      </div>
+
+    </main>
+
+    <div id="delete-offer-dialog" hidden class="fixed inset-0 z-50 max-w-md mx-auto bg-brand-ink/50 flex items-center justify-center p-gutter-lg">
+      <div class="w-full rounded-xl bg-light-surface dark:bg-dark-surface p-gutter-lg flex flex-col gap-gutter-md border border-light-outline-variant dark:border-dark-outline-variant shadow-lg">
+        <h3 class="font-headline text-title-lg">Delete Offer?</h3>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">This promotion will be removed from Twimzi Offers &amp; Deals.</p>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" id="cancel-del-offer" class="rounded-full bg-light-surface-container dark:bg-dark-surface-container py-gutter-xs-plus font-label text-label-md">Cancel</button>
+          <button type="button" id="confirm-del-offer" class="rounded-full bg-light-error text-light-on-primary py-gutter-xs-plus font-label text-label-md">Delete</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const tabs = document.querySelectorAll('.offer-tab');
+      const cards = () => document.querySelectorAll('.my-offer-card');
+      const empty = document.getElementById('offers-empty');
+      let currentTab = 'all';
+
+      function applyFilter() {
+        let visible = 0;
+        cards().forEach((c) => {
+          const match = currentTab === 'all' || c.dataset.status === currentTab;
+          c.hidden = !match;
+          if (match) visible++;
+        });
+        if (empty) empty.hidden = visible > 0;
+      }
+
+      tabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          currentTab = tab.dataset.offerTab;
+          tabs.forEach((t) => {
+            const active = t === tab;
+            t.classList.toggle('bg-light-primary', active);
+            t.classList.toggle('text-light-on-primary', active);
+            t.classList.toggle('bg-light-surface-container-low', !active);
+            t.classList.toggle('dark:bg-dark-surface-container', !active);
+            t.classList.toggle('border', !active);
+            t.classList.toggle('border-light-outline-variant', !active);
+          });
+          applyFilter();
+        });
+      });
+
+      document.querySelectorAll('.toggle-offer-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const card = btn.closest('.my-offer-card');
+          const badge = card?.querySelector('.status-badge');
+          if (!card || !badge) return;
+          if (card.dataset.status === 'active') {
+            card.dataset.status = 'draft';
+            badge.textContent = 'Paused';
+            badge.className = 'status-badge rounded-full bg-light-surface-container text-light-on-surface-variant px-gutter-xs-plus py-0.5 font-label text-label-sm shrink-0';
+            btn.textContent = 'Publish';
+          } else {
+            card.dataset.status = 'active';
+            badge.textContent = 'Active';
+            badge.className = 'status-badge rounded-full bg-light-primary-container text-light-on-primary-container px-gutter-xs-plus py-0.5 font-label text-label-sm shrink-0';
+            btn.textContent = 'Pause';
+          }
+          applyFilter();
+        });
+      });
+
+      let target = null;
+      const dialog = document.getElementById('delete-offer-dialog');
+      document.querySelectorAll('.delete-offer-btn').forEach((btn) => {
+        btn.addEventListener('click', () => { target = btn.closest('.my-offer-card'); if (dialog) dialog.hidden = false; });
+      });
+      document.getElementById('cancel-del-offer')?.addEventListener('click', () => { if (dialog) dialog.hidden = true; });
+      document.getElementById('confirm-del-offer')?.addEventListener('click', () => {
+        target?.remove();
+        if (dialog) dialog.hidden = true;
+        applyFilter();
+      });
+    })();
+  </script>
+
+
+</body></html>

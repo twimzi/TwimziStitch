@@ -1,0 +1,11 @@
+﻿<resources>
+    <style name="Theme.Twimzi" parent="Theme.AppCompat.Light.NoActionBar">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+
+    <style name="Theme.Twimzi.NoActionBar" parent="Theme.Twimzi">
+        <item name="windowActionBar">false</item>
+        <item name="windowNoTitle">true</item>
+    </style>
+</resources>

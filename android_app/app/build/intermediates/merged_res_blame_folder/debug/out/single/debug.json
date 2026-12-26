@@ -1,0 +1,50 @@
+[
+    {
+        "merged": "com.twimzi.app-merged_res-4:/drawable_image_5.png.flat",
+        "source": "com.twimzi.app-main-6:/drawable/image_5.png"
+    },
+    {
+        "merged": "com.twimzi.app-merged_res-4:/layout_activity_main.xml.flat",
+        "source": "com.twimzi.app-main-6:/layout/activity_main.xml"
+    },
+    {
+        "merged": "com.twimzi.app-merged_res-4:/drawable_image_4.png.flat",
+        "source": "com.twimzi.app-main-6:/drawable/image_4.png"
+    },
+    {
+        "merged": "com.twimzi.app-merged_res-4:/drawable_image_7.png.flat",
+        "source": "com.twimzi.app-main-6:/drawable/image_7.png"
+    },
+    {
+        "merged": "com.twimzi.app-merged_res-4:/drawable_screen.png.flat",
+        "source": "com.twimzi.app-main-6:/drawable/screen.png"
+    },
+    {
+        "merged": "com.twimzi.app-merged_res-4:/drawable_image_6.png.flat",
+        "source": "com.twimzi.app-main-6:/drawable/image_6.png"
+    },
+    {
+        "merged": "com.twimzi.app-merged_res-4:/menu_navigation_menu.xml.flat",
+        "source": "com.twimzi.app-main-6:/menu/navigation_menu.xml"
+    },
+    {
+        "merged": "com.twimzi.app-merged_res-4:/drawable_image_1.png.flat",
+        "source": "com.twimzi.app-main-6:/drawable/image_1.png"
+    },
+    {
+        "merged": "com.twimzi.app-merged_res-4:/drawable_image_2.png.flat",
+        "source": "com.twimzi.app-main-6:/drawable/image_2.png"
+    },
+    {
+        "merged": "com.twimzi.app-merged_res-4:/drawable_image_3.png.flat",
+        "source": "com.twimzi.app-main-6:/drawable/image_3.png"
+    },
+    {
+        "merged": "com.twimzi.app-merged_res-4:/drawable_image_8.png.flat",
+        "source": "com.twimzi.app-main-6:/drawable/image_8.png"
+    },
+    {
+        "merged": "com.twimzi.app-merged_res-4:/drawable_image_9.png.flat",
+        "source": "com.twimzi.app-main-6:/drawable/image_9.png"
+    }
+]

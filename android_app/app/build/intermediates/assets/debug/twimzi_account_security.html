@@ -1,0 +1,331 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Twimzi — Account &amp; Security</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-teal': '#0D9488',
+        'brand-slate': '#F8FAFC',
+        'brand-accent': '#F97316',
+        'brand-ink': '#172033',
+        'brand-muted': '#64748B',
+        'teal-95': '#E6F7F5',
+        'teal-90': '#B3FFF3',
+        'accent-95': '#FFF1E6',
+        'accent-90': '#FFDBCA',
+        'pastel-products': '#E6F7F5',
+        'pastel-services': '#EAF2FF',
+        'pastel-offers': '#FFF1E6',
+        'pastel-manufacturers': '#EEF0FF',
+        'pastel-suppliers': '#E8F8F0',
+        'pastel-professionals': '#FEF6E6',
+        'pastel-businesses': '#FCECEF',
+        'pastel-community': '#F1F5F9',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#00685F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E6F7F5',
+        'light-on-primary-container': '#003732',
+        'light-secondary': '#3F6560',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C2EBE3',
+        'light-on-secondary-container': '#0E3632',
+        'light-tertiary': '#C2410C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFF1E6',
+        'light-on-tertiary-container': '#552100',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#172033',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172033',
+        'light-surface-variant': '#F8FAFC',
+        'light-on-surface-variant': '#475569',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#4CBCAF',
+        'dark-on-primary': '#003732',
+        'dark-primary-container': '#005049',
+        'dark-on-primary-container': '#B3FFF3',
+        'dark-secondary': '#A6CFC8',
+        'dark-on-secondary': '#0E3632',
+        'dark-secondary-container': '#274D48',
+        'dark-on-secondary-container': '#C2EBE3',
+        'dark-tertiary': '#FF8D4B',
+        'dark-on-tertiary': '#341100',
+        'dark-tertiary-container': '#783200',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1320',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0F172A',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-surface-container-lowest': '#090F1A',
+        'dark-surface-container-low': '#131C2E',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#283548',
+        'dark-surface-container-highest': '#334155',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#283548',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-xs-plus': '8px',
+        'gutter-sm': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '15px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface-container-low dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div id="app-shell" class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface dark:bg-dark-surface flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <div class="sticky top-0 z-40 bg-light-surface dark:bg-dark-surface px-page-margin pt-gutter-xs-plus pb-gutter-xs flex items-center justify-between">
+      <span class="font-label text-label-md tabular-nums">9:41</span>
+      <div class="flex items-center gap-gutter-xs"><span class="material-symbols-outlined text-body-md">signal_cellular_alt</span><span class="material-symbols-outlined text-body-md">wifi</span><span class="material-symbols-outlined text-body-md">battery_full</span></div>
+    </div>
+
+    <header class="sticky top-7 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-sm flex items-center gap-gutter-sm">
+      <a href="../twimzi-settings/TwimziSettings.html" aria-label="Back to More" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shrink-0"><span class="material-symbols-outlined text-title-lg">arrow_back</span></a>
+      <h1 class="font-headline text-title-lg truncate">Account &amp; Security</h1>
+    </header>
+
+    <div id="sec-toast" hidden class="mx-page-margin mt-gutter-sm rounded-lg bg-light-primary-container text-light-on-primary-container p-gutter-sm flex items-center gap-gutter-xs-plus">
+      <span class="material-symbols-outlined">check_circle</span>
+      <span id="sec-toast-text" class="font-label text-label-md">Security settings updated.</span>
+    </div>
+
+    <main class="flex-1 flex flex-col gap-gutter-lg pt-gutter-md px-page-margin">
+
+      <!-- Verification Status -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-title-md">Contact Verification</h2>
+        <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <div class="p-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-sm">Email Address</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant truncate">aarav.sharma@sharmaprecision.in</span>
+            </div>
+            <span class="rounded-full bg-light-primary-container text-light-on-primary-container px-gutter-xs-plus py-0.5 font-label text-label-sm shrink-0">Verified</span>
+          </div>
+          <div class="p-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex flex-col min-w-0">
+              <span class="font-title text-title-sm">Phone Number</span>
+              <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">+91 98765 43210</span>
+            </div>
+            <span class="rounded-full bg-light-primary-container text-light-on-primary-container px-gutter-xs-plus py-0.5 font-label text-label-sm shrink-0">Verified</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Password & 2FA -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-title-md">Password &amp; Protection</h2>
+        <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <button type="button" id="open-change-pw" class="w-full p-gutter-sm flex items-center justify-between text-left">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary">lock</span>
+              <div class="flex flex-col"><span class="font-title text-title-sm">Change Password</span><span class="font-body text-label-sm text-light-on-surface-variant">Last updated 3 months ago</span></div>
+            </div>
+            <span class="material-symbols-outlined text-light-on-surface-variant">chevron_right</span>
+          </button>
+          <label class="p-gutter-sm flex items-center justify-between cursor-pointer">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary">phonelink_lock</span>
+              <div class="flex flex-col"><span class="font-title text-title-sm">Two-Step Verification</span><span class="font-body text-label-sm text-light-on-surface-variant">SMS &amp; Authenticator OTP</span></div>
+            </div>
+            <input type="checkbox" checked class="rounded text-light-primary focus:ring-light-primary">
+          </label>
+        </div>
+      </section>
+
+      <!-- Active Sessions -->
+      <section class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-md">Active Sessions</h2>
+          <button type="button" id="signout-others-btn" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Sign out other devices</button>
+        </div>
+        <div class="rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+          <div class="p-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-primary">smartphone</span>
+              <div class="flex flex-col"><span class="font-title text-title-sm">Pixel 8 Pro · Android 15</span><span class="font-body text-label-sm text-light-on-surface-variant">Ludhiana, India · Active now</span></div>
+            </div>
+            <span class="rounded-full bg-light-primary-container text-light-on-primary-container px-gutter-xs-plus py-0.5 font-label text-label-sm">This device</span>
+          </div>
+          <div id="other-session-row" class="p-gutter-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-light-on-surface-variant">laptop_mac</span>
+              <div class="flex flex-col"><span class="font-title text-title-sm">Chrome on Windows</span><span class="font-body text-label-sm text-light-on-surface-variant">Chandigarh, India · 2 days ago</span></div>
+            </div>
+            <span class="font-label text-label-sm text-light-on-surface-variant">Active</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Danger Zone -->
+      <section class="flex flex-col gap-gutter-sm">
+        <h2 class="font-headline text-title-md text-light-error dark:text-dark-error">Account Removal</h2>
+        <button type="button" id="open-delete-account" class="w-full rounded-lg bg-light-surface dark:bg-dark-surface-container border border-light-error/40 p-gutter-sm flex items-center justify-between text-left">
+          <div class="flex flex-col">
+            <span class="font-title text-title-sm text-light-error dark:text-dark-error">Delete Twimzi Account</span>
+            <span class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Permanently erase profile, listings &amp; messages</span>
+          </div>
+          <span class="material-symbols-outlined text-light-error dark:text-dark-error">delete_forever</span>
+        </button>
+      </section>
+
+    </main>
+
+    <!-- Change Password Modal -->
+    <div id="change-pw-modal" hidden class="fixed inset-0 z-50 max-w-md mx-auto bg-brand-ink/50 flex items-end justify-center">
+      <div class="w-full rounded-t-xl bg-light-surface dark:bg-dark-surface p-gutter-lg flex flex-col gap-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center justify-between">
+          <h3 class="font-headline text-title-lg">Change Password</h3>
+          <button type="button" id="close-change-pw"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <form id="change-pw-form" class="flex flex-col gap-gutter-sm">
+          <input type="password" required placeholder="Current Password" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm">
+          <input type="password" required placeholder="New Password (min 8 chars)" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm">
+          <input type="password" required placeholder="Confirm New Password" class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm">
+          <div class="flex items-center justify-between pt-1">
+            <button type="button" id="forgot-pw-btn" class="font-label text-label-sm text-light-primary">Forgot Password?</button>
+            <button type="submit" class="rounded-full bg-light-primary text-light-on-primary px-gutter-lg py-gutter-xs-plus font-label text-label-md">Update Password</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Delete Account Final Warning -->
+    <div id="delete-account-modal" hidden class="fixed inset-0 z-50 max-w-md mx-auto bg-brand-ink/50 flex items-center justify-center p-gutter-lg">
+      <div class="w-full rounded-xl bg-light-surface dark:bg-dark-surface p-gutter-lg flex flex-col gap-gutter-md border border-light-outline-variant dark:border-dark-outline-variant shadow-lg">
+        <div class="flex items-center gap-gutter-xs-plus text-light-error">
+          <span class="material-symbols-outlined">warning</span>
+          <h3 class="font-headline text-title-lg">Final Warning</h3>
+        </div>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Deleting your account permanently removes your personal profile, verified business pages, active offers, and chat history. This cannot be undone.</p>
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <button type="button" id="cancel-del-acc" class="rounded-full bg-light-surface-container dark:bg-dark-surface-container py-gutter-xs-plus font-label text-label-md">Keep Account</button>
+          <button type="button" id="confirm-del-acc" class="rounded-full bg-light-error text-light-on-primary py-gutter-xs-plus font-label text-label-md">Request Delete</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const toast = document.getElementById('sec-toast');
+      const toastText = document.getElementById('sec-toast-text');
+      function showToast(msg) {
+        if (toastText) toastText.textContent = msg;
+        if (toast) toast.hidden = false;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      const pwModal = document.getElementById('change-pw-modal');
+      document.getElementById('open-change-pw')?.addEventListener('click', () => { if (pwModal) pwModal.hidden = false; });
+      document.getElementById('close-change-pw')?.addEventListener('click', () => { if (pwModal) pwModal.hidden = true; });
+      document.getElementById('change-pw-form')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (pwModal) pwModal.hidden = true;
+        showToast('Password updated successfully.');
+      });
+      document.getElementById('forgot-pw-btn')?.addEventListener('click', () => {
+        if (pwModal) pwModal.hidden = true;
+        showToast('Password reset link sent to aarav.sharma@sharmaprecision.in.');
+      });
+
+      document.getElementById('signout-others-btn')?.addEventListener('click', () => {
+        document.getElementById('other-session-row')?.remove();
+        showToast('Signed out from all other devices.');
+      });
+
+      const delModal = document.getElementById('delete-account-modal');
+      document.getElementById('open-delete-account')?.addEventListener('click', () => { if (delModal) delModal.hidden = false; });
+      document.getElementById('cancel-del-acc')?.addEventListener('click', () => { if (delModal) delModal.hidden = true; });
+      document.getElementById('confirm-del-acc')?.addEventListener('click', () => {
+        if (delModal) delModal.hidden = true;
+        showToast('Account deletion request submitted. Confirmation email sent.');
+      });
+    })();
+  </script>
+
+
+</body></html>
