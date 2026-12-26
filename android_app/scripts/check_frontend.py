@@ -46,8 +46,8 @@ if not ASSETS.is_dir() or not JAVA.is_file():
     sys.exit(fail("Expected Android assets or MainActivity.java are missing."))
 
 source = JAVA.read_text(encoding="utf-8")
-routes = dict(re.findall(r'LINK_ROUTES\\.put\\("([^"]+)",\\s*"([^"]+)"\\)', source))
-screens = dict(re.findall(r'SCREEN_ASSETS\\.put\\("([^"]+)",\\s*"([^"]+)"\\)', source))
+routes = dict(re.findall(r'LINK_ROUTES\.put\("([^"]+)",\s*"([^"]+)"\)', source))
+screens = dict(re.findall(r'SCREEN_ASSETS\.put\("([^"]+)",\s*"([^"]+)"\)', source))
 errors = []
 warnings = []
 pages = sorted(ASSETS.glob("*.html"))
@@ -72,7 +72,7 @@ for page in pages:
     for href in parser.links:
         if href.startswith(("http://", "https://", "mailto:", "tel:", "#", "javascript:")):
             continue
-        if not re.search(r"\\.html?(?:[?#].*)?$", href, re.I):
+        if not re.search(r"\.html?(?:[?#].*)?$", href, re.I):
             continue
         basename = href.split("?", 1)[0].split("#", 1)[0].rsplit("/", 1)[-1]
         key = re.sub(r"[^A-Za-z0-9]", "", basename.rsplit(".", 1)[0]).lower()
@@ -81,7 +81,7 @@ for page in pages:
         elif routes[key] not in screens:
             errors.append(f"{page.name}: route '{key}' points to unknown screen '{routes[key]}'")
 
-    for image in re.findall(r'''(?:src|href)\\s*=\\s*["']images/image_(\\d+)\\.png["']''', content, re.I):
+    for image in re.findall(r'''(?:src|href)\s*=\s*["']images/image_(\d+)\.png["']''', content, re.I):
         number = int(image)
         if number < 1 or number > 15:
             errors.append(f"{page.name}: unsupported local image reference image_{number}.png.")
