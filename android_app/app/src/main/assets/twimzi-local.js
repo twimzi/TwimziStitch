@@ -299,6 +299,95 @@
     }
   }, false);
 
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest && event.target.closest('button');
+    if (!button || event.defaultPrevented) return;
+    var label = (button.innerText || button.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().toLowerCase();
+
+    if (pageKey === 'business_profile' && label === 'submit rfq') {
+      var enquiry = document.getElementById('enquiry-sheet');
+      saveRecord('enquiry', collectFields(enquiry), 'drafted locally · not sent');
+      if (enquiry) enquiry.hidden = true;
+      showMessage('Enquiry saved on this device. No message was sent.');
+      return;
+    }
+
+    if (pageKey === 'post_detail' && button.id === 'post-comment-btn') {
+      var postInput = document.getElementById('detail-comment-input');
+      var postMessage = postInput ? postInput.value.trim() : '';
+      if (!postMessage) { if (postInput) postInput.focus(); return; }
+      var postList = document.getElementById('comments-list');
+      if (postList) {
+        var comment = document.createElement('p');
+        comment.className = 'rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container p-3 text-sm';
+        comment.textContent = 'You · just now: ' + postMessage;
+        postList.appendChild(comment);
+      }
+      saveRecord('comment', { content: postMessage }, 'added locally · demo only');
+      if (postInput) postInput.value = '';
+      showMessage('Comment added to this local preview.');
+      return;
+    }
+
+    if (pageKey === 'community' && label === 'post' && button.closest('#comments-sheet')) {
+      var commentSheet = document.getElementById('comments-sheet');
+      var commentInput = commentSheet ? commentSheet.querySelector('input[placeholder], textarea[placeholder]') : null;
+      var commentText = commentInput ? commentInput.value.trim() : '';
+      if (!commentText) { if (commentInput) commentInput.focus(); return; }
+      var commentList = commentSheet ? commentSheet.querySelector('.overflow-y-auto') : null;
+      if (commentList) {
+        var bubble = document.createElement('div');
+        bubble.className = 'rounded-lg bg-light-primary-container dark:bg-dark-primary-container p-3 text-sm self-end';
+        bubble.textContent = 'You · just now: ' + commentText;
+        commentList.appendChild(bubble);
+      }
+      saveRecord('comment', { content: commentText }, 'added locally · demo only');
+      if (commentInput) commentInput.value = '';
+      showMessage('Comment added to this local preview.');
+      return;
+    }
+
+    if (pageKey === 'offer_detail' && label === 'done' && button.closest('#redeem-sheet')) {
+      var offerTitle = document.querySelector('main h1, main h2');
+      var promo = document.getElementById('promo-code-text');
+      saveRecord('redemption', { offer: offerTitle ? offerTitle.textContent.trim() : 'Demo offer', code: promo ? promo.textContent.trim() : '' }, 'redeemed in local demo · not transmitted');
+      showMessage('Demo redemption recorded on this device only.');
+      return;
+    }
+
+    if (pageKey === 'settings' && label.endsWith('unblock')) {
+      var row = button.parentElement;
+      if (row) row.remove();
+      showMessage('Account unblocked in this local preview.');
+      return;
+    }
+
+    if (pageKey === 'community' && label.indexOf('report post') !== -1) {
+      var menu = document.getElementById('post-menu-sheet');
+      if (menu) menu.hidden = true;
+      saveRecord('report', { reason: 'User selected Report post' }, 'saved locally · no report sent');
+      showMessage('Report saved in the local demo. Nothing was sent.');
+      return;
+    }
+
+    if (pageKey === 'community' && label.indexOf('hide post') !== -1) {
+      var menuSheet = document.getElementById('post-menu-sheet');
+      if (menuSheet) menuSheet.hidden = true;
+      showMessage('Post hidden for this screen session.');
+      return;
+    }
+
+    if (pageKey === 'community' && label.indexOf('save post') !== -1) {
+      saveRecord('saved_item', { item: 'Community post' }, 'saved locally');
+      showMessage('Post saved in the local demo.');
+      return;
+    }
+
+    if (button.id === 'mark-all-read-btn') {
+      write(PREFIX + 'notifications-read', true);
+    }
+  }, false);
+
   function navigateTo(screen) {
     window.location.href = 'twimzi_' + screen + '.html';
   }
