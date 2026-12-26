@@ -1,0 +1,306 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Twimzi — Notifications</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-teal': '#0D9488',
+        'brand-slate': '#F8FAFC',
+        'brand-accent': '#F97316',
+        'brand-ink': '#172033',
+        'brand-muted': '#64748B',
+        'teal-95': '#E6F7F5',
+        'teal-90': '#B3FFF3',
+        'accent-95': '#FFF1E6',
+        'accent-90': '#FFDBCA',
+        'pastel-products': '#E6F7F5',
+        'pastel-services': '#EAF2FF',
+        'pastel-offers': '#FFF1E6',
+        'pastel-manufacturers': '#EEF0FF',
+        'pastel-suppliers': '#E8F8F0',
+        'pastel-professionals': '#FEF6E6',
+        'pastel-businesses': '#FCECEF',
+        'pastel-community': '#F1F5F9',
+        'success': '#15803D',
+        'warning': '#B45309',
+        'light-primary': '#00685F',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E6F7F5',
+        'light-on-primary-container': '#003732',
+        'light-secondary': '#3F6560',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C2EBE3',
+        'light-on-secondary-container': '#0E3632',
+        'light-tertiary': '#C2410C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFF1E6',
+        'light-on-tertiary-container': '#552100',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#172033',
+        'light-surface': '#FFFFFF',
+        'light-on-surface': '#172033',
+        'light-surface-variant': '#F8FAFC',
+        'light-on-surface-variant': '#475569',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8FAFC',
+        'light-surface-container': '#F1F5F9',
+        'light-surface-container-high': '#E2E8F0',
+        'light-surface-container-highest': '#CBD5E1',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E2E8F0',
+        'dark-primary': '#4CBCAF',
+        'dark-on-primary': '#003732',
+        'dark-primary-container': '#005049',
+        'dark-on-primary-container': '#B3FFF3',
+        'dark-secondary': '#A6CFC8',
+        'dark-on-secondary': '#0E3632',
+        'dark-secondary-container': '#274D48',
+        'dark-on-secondary-container': '#C2EBE3',
+        'dark-tertiary': '#FF8D4B',
+        'dark-on-tertiary': '#341100',
+        'dark-tertiary-container': '#783200',
+        'dark-on-tertiary-container': '#FFDBCA',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#0B1320',
+        'dark-on-background': '#F1F5F9',
+        'dark-surface': '#0F172A',
+        'dark-on-surface': '#F1F5F9',
+        'dark-surface-variant': '#1E293B',
+        'dark-on-surface-variant': '#94A3B8',
+        'dark-surface-container-lowest': '#090F1A',
+        'dark-surface-container-low': '#131C2E',
+        'dark-surface-container': '#1E293B',
+        'dark-surface-container-high': '#283548',
+        'dark-surface-container-highest': '#334155',
+        'dark-outline': '#94A3B8',
+        'dark-outline-variant': '#283548',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-xs-plus': '8px',
+        'gutter-sm': '12px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['15px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '17px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['13px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '15px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '260ms',
+        'surface-exit': '180ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-light-surface-container-low dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+
+  <div id="app-shell" class="min-h-[884px] w-full max-w-md mx-auto bg-light-surface dark:bg-dark-surface flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Status Bar -->
+    <div class="sticky top-0 z-40 bg-light-surface dark:bg-dark-surface px-page-margin pt-gutter-xs-plus pb-gutter-xs flex items-center justify-between text-light-on-surface dark:text-dark-on-surface">
+      <span class="font-label text-label-md tabular-nums">9:41</span>
+      <div class="flex items-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">signal_cellular_alt</span>
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">wifi</span>
+        <span class="material-symbols-outlined text-body-md" aria-hidden="true">battery_full</span>
+      </div>
+    </div>
+
+    <!-- Header -->
+    <header class="sticky top-7 z-30 bg-light-surface dark:bg-dark-surface border-b border-light-outline-variant dark:border-dark-outline-variant px-page-margin py-gutter-sm flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm min-w-0">
+        <a href="../twimzi-home/TwimziHome.html" aria-label="Back to Home" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant shrink-0">
+          <span class="material-symbols-outlined text-title-lg">arrow_back</span>
+        </a>
+        <h1 class="font-headline text-title-lg text-light-on-surface dark:text-dark-on-surface truncate" data-design-text-token="title-lg">Notifications</h1>
+      </div>
+      <div class="flex items-center gap-gutter-xs-plus shrink-0">
+        <button type="button" id="mark-all-read-btn" class="font-label text-label-sm text-light-primary dark:text-dark-primary">Mark all read</button>
+        <a href="../twimzi-settings/TwimziSettings.html" aria-label="Notification preferences" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="material-symbols-outlined text-title-lg">tune</span>
+        </a>
+      </div>
+    </header>
+
+    <!-- Category Filter Chips -->
+    <div class="flex gap-gutter-xs-plus overflow-x-auto no-scrollbar px-page-margin pt-gutter-md">
+      <button type="button" class="notif-tab shrink-0 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-md py-gutter-xs font-label text-label-sm">All</button>
+      <button type="button" class="notif-tab shrink-0 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm">Business Updates</button>
+      <button type="button" class="notif-tab shrink-0 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm">Community</button>
+      <button type="button" class="notif-tab shrink-0 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm">Offers</button>
+      <button type="button" class="notif-tab shrink-0 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm">Followers</button>
+      <button type="button" class="notif-tab shrink-0 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant px-gutter-md py-gutter-xs font-label text-label-sm">System</button>
+    </div>
+
+    <!-- Main Notifications List -->
+    <main class="flex-1 flex flex-col gap-gutter-sm pt-gutter-md px-page-margin">
+
+      <div id="notif-list" class="flex flex-col gap-gutter-xs-plus">
+        <!-- Unread: Business Enquiry -->
+        <button type="button" data-title="New B2B Enquiry Received" data-body="Vardhman Industrial requested a quote for 500 EV Motor Housings. Respond within 2 hours to maintain your 98% response score." class="notif-item unread rounded-lg bg-light-primary-container/40 dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex items-start gap-gutter-sm text-left">
+          <span class="w-10 h-10 rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary inline-flex items-center justify-center shrink-0"><span class="material-symbols-outlined">request_quote</span></span>
+          <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate">New B2B Enquiry · Vardhman</span>
+              <span class="unread-dot w-2 h-2 rounded-full bg-light-primary shrink-0"></span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant line-clamp-2">Requested a quote for 500 EV motor housings from your catalog.</p>
+            <span class="font-label text-label-sm text-light-outline dark:text-dark-outline">12m ago · Business Updates</span>
+          </div>
+        </button>
+
+        <!-- Unread: Community -->
+        <button type="button" data-title="Gill Precision Works commented" data-body="Gill Precision Works replied to your Community post: &#39;Impressive waste reduction! Are you running automated tension sensors?&#39;" class="notif-item unread rounded-lg bg-light-primary-container/40 dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex items-start gap-gutter-sm text-left">
+          <span class="w-10 h-10 rounded-full bg-light-tertiary-container dark:bg-dark-tertiary-container text-light-on-tertiary-container inline-flex items-center justify-center shrink-0"><span class="material-symbols-outlined">chat_bubble</span></span>
+          <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+            <div class="flex items-center justify-between gap-gutter-xs">
+              <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate">Gill Precision commented on your post</span>
+              <span class="unread-dot w-2 h-2 rounded-full bg-light-primary shrink-0"></span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant line-clamp-2">&#34;Impressive waste reduction! Are you running automated sensors?&#34;</p>
+            <span class="font-label text-label-sm text-light-outline dark:text-dark-outline">1h ago · Community</span>
+          </div>
+        </button>
+
+        <!-- Read: Offer -->
+        <button type="button" data-title="Festive Offer Approved" data-body="Your &#39;20% Off Bulk Knitwear Orders&#39; promotion is now live on Twimzi Offers &amp; Deals." class="notif-item rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex items-start gap-gutter-sm text-left">
+          <span class="w-10 h-10 rounded-full bg-pastel-offers dark:bg-dark-surface-container-high text-light-tertiary inline-flex items-center justify-center shrink-0"><span class="material-symbols-outlined">local_offer</span></span>
+          <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate">Offer Live · 20% Off Bulk Orders</span>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant line-clamp-2">Your promotion is now visible to Ludhiana &amp; Delhi NCR buyers.</p>
+            <span class="font-label text-label-sm text-light-outline dark:text-dark-outline">3h ago · Offers</span>
+          </div>
+        </button>
+
+        <!-- Read: Follower -->
+        <button type="button" data-title="New Follower: Mehra Fashion Studio" data-body="Mehra Fashion Studio started following Sharma Industrial Hub." class="notif-item rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex items-start gap-gutter-sm text-left">
+          <span class="w-10 h-10 rounded-full bg-pastel-community dark:bg-dark-surface-container-high text-light-primary inline-flex items-center justify-center shrink-0"><span class="material-symbols-outlined">person_add</span></span>
+          <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate">Mehra Fashion Studio followed you</span>
+            <span class="font-label text-label-sm text-light-outline dark:text-dark-outline">Yesterday · Followers</span>
+          </div>
+        </button>
+
+        <!-- Read: System -->
+        <button type="button" data-title="Account Verification Complete" data-body="Your Twimzi Business Verification badge is now active across your profile and listings." class="notif-item rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex items-start gap-gutter-sm text-left">
+          <span class="w-10 h-10 rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary-container inline-flex items-center justify-center shrink-0"><span class="material-symbols-outlined">verified</span></span>
+          <div class="flex-1 min-w-0 flex flex-col gap-0.5">
+            <span class="font-title text-title-sm text-light-on-surface dark:text-dark-on-surface truncate">Business Verification Approved</span>
+            <span class="font-label text-label-sm text-light-outline dark:text-dark-outline">2d ago · System</span>
+          </div>
+        </button>
+      </div>
+
+      <!-- Empty State (Toggleable) -->
+      <div id="notif-empty" hidden class="py-gutter-lg flex flex-col items-center text-center gap-gutter-xs">
+        <span class="material-symbols-outlined text-headline-md text-light-primary dark:text-dark-primary">notifications_off</span>
+        <h2 class="font-title text-title-md">You&#39;re All Caught Up</h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">New business enquiries, community replies, and offer alerts will appear here.</p>
+      </div>
+
+    </main>
+
+    <!-- Notification Detail Bottom Sheet -->
+    <div id="notif-detail-sheet" hidden class="fixed inset-0 z-50 max-w-md mx-auto bg-brand-ink/50 flex items-end">
+      <div class="w-full rounded-t-xl bg-light-surface dark:bg-dark-surface p-gutter-lg flex flex-col gap-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <div class="flex items-center justify-between">
+          <h3 id="nd-title" class="font-headline text-title-lg">Notification Detail</h3>
+          <button type="button" data-close-sheet="notif-detail-sheet"><span class="material-symbols-outlined">close</span></button>
+        </div>
+        <p id="nd-body" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty"></p>
+        <a href="../twimzi-business-dashboard/TwimziBusinessDashboard.html" class="w-full rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary py-gutter-sm text-center font-label text-label-lg">Open Related Section</a>
+      </div>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      document.getElementById('mark-all-read-btn')?.addEventListener('click', () => {
+        document.querySelectorAll('.unread-dot').forEach((d) => d.remove());
+        document.querySelectorAll('.notif-item').forEach((item) => {
+          item.classList.remove('bg-light-primary-container/40');
+          item.classList.add('bg-light-surface-container-low');
+        });
+      });
+
+      const sheet = document.getElementById('notif-detail-sheet');
+      document.querySelectorAll('.notif-item').forEach((item) => {
+        item.addEventListener('click', () => {
+          document.getElementById('nd-title').textContent = item.dataset.title || '';
+          document.getElementById('nd-body').textContent = item.dataset.body || '';
+          item.querySelector('.unread-dot')?.remove();
+          if (sheet) sheet.hidden = false;
+        });
+      });
+
+      document.querySelectorAll('[data-close-sheet]').forEach((btn) => {
+        btn.addEventListener('click', () => { document.getElementById(btn.dataset.closeSheet).hidden = true; });
+      });
+    })();
+  </script>
+
+
+</body></html>
