@@ -3,6 +3,7 @@ package com.twimzi.app;
 import android.net.Uri;
 import android.os.Bundle;
 import android.webkit.WebChromeClient;
+import android.webkit.WebSettings;
 import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
@@ -51,6 +52,15 @@ public class MainActivity extends AppCompatActivity {
         SCREEN_ASSETS.put("business_dashboard", "twimzi_business_dashboard.html");
         SCREEN_ASSETS.put("community", "twimzi_community.html");
         SCREEN_ASSETS.put("settings", "twimzi_settings.html");
+        SCREEN_ASSETS.put("my_stories", "twimzi_my_stories.html");
+        SCREEN_ASSETS.put("notifications", "twimzi_notifications.html");
+        SCREEN_ASSETS.put("offer_detail", "twimzi_offer_detail.html");
+        SCREEN_ASSETS.put("offers_deals", "twimzi_offers_deals.html");
+        SCREEN_ASSETS.put("post_detail", "twimzi_post_detail.html");
+        SCREEN_ASSETS.put("products", "twimzi_products.html");
+        SCREEN_ASSETS.put("publish_offer", "twimzi_publish_offer.html");
+        SCREEN_ASSETS.put("saved_hub", "twimzi_saved_hub.html");
+        SCREEN_ASSETS.put("services", "twimzi_services.html");
 
         LINK_ROUTES.put("twimzihome", "home");
         LINK_ROUTES.put("twimzibusinesses", "businesses");
@@ -69,15 +79,16 @@ public class MainActivity extends AppCompatActivity {
         LINK_ROUTES.put("twimziaccountsecurity", "account_security");
         LINK_ROUTES.put("twimzihelpsupport", "help_support");
         LINK_ROUTES.put("twimzisettings", "settings");
-        LINK_ROUTES.put("twimziproducts", "my_products");
-        LINK_ROUTES.put("twimziservices", "my_services");
-        LINK_ROUTES.put("twimzioffers", "my_offers");
-        LINK_ROUTES.put("twimzipublishoffer", "my_offers");
-        LINK_ROUTES.put("twimziofferdetail", "my_offers");
-        LINK_ROUTES.put("twimzipostdetail", "community");
-        LINK_ROUTES.put("twimzisavedhub", "my_profile");
-        LINK_ROUTES.put("twimzinotifications", "community");
-        LINK_ROUTES.put("twimzimystories", "create_story");
+        LINK_ROUTES.put("twimziproducts", "products");
+        LINK_ROUTES.put("twimziservices", "services");
+        LINK_ROUTES.put("twimzioffers", "offers_deals");
+        LINK_ROUTES.put("twimzioffersdeals", "offers_deals");
+        LINK_ROUTES.put("twimzipublishoffer", "publish_offer");
+        LINK_ROUTES.put("twimziofferdetail", "offer_detail");
+        LINK_ROUTES.put("twimzipostdetail", "post_detail");
+        LINK_ROUTES.put("twimzisavedhub", "saved_hub");
+        LINK_ROUTES.put("twimzinotifications", "notifications");
+        LINK_ROUTES.put("twimzimystories", "my_stories");
     }
 
     @Override
@@ -110,6 +121,10 @@ public class MainActivity extends AppCompatActivity {
         settings.setUseWideViewPort(true);
         settings.setAllowFileAccess(true);
         settings.setAllowContentAccess(true);
+        settings.setAllowFileAccessFromFileURLs(false);
+        settings.setAllowUniversalAccessFromFileURLs(false);
+        settings.setJavaScriptCanOpenWindowsAutomatically(false);
+        settings.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
 
         webView.setWebChromeClient(new WebChromeClient());
         webView.setWebViewClient(new WebViewClient() {
@@ -127,13 +142,18 @@ public class MainActivity extends AppCompatActivity {
             public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
                 Uri uri = request.getUrl();
                 String path = uri.getPath();
-                if (path != null && path.matches(".*/images/image_[1-9]\\.png")) {
+                if (path != null && path.matches(".*/images/image_(?:[1-9]|1[0-5])\\.png")) {
                     String fileName = path.substring(path.lastIndexOf('/') + 1);
                     String resourceName = fileName.substring(0, fileName.lastIndexOf('.'));
                     int resourceId = getResources().getIdentifier(resourceName, "drawable", getPackageName());
+                    if (resourceId == 0) {
+                        int imageNumber = Integer.parseInt(resourceName.substring("image_".length()));
+                        int fallbackNumber = ((imageNumber - 1) % 9) + 1;
+                        resourceId = getResources().getIdentifier("image_" + fallbackNumber, "drawable", getPackageName());
+                    }
                     if (resourceId != 0) {
                         InputStream stream = getResources().openRawResource(resourceId);
-                        return new WebResourceResponse("image/png", null, stream);
+                        return new WebResourceResponse("image/png", "UTF-8", stream);
                     }
                 }
                 return super.shouldInterceptRequest(view, request);
