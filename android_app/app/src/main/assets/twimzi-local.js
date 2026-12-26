@@ -144,7 +144,12 @@
       my_services: ['service'],
       my_offers: ['offer'],
       my_stories: ['story'],
-      help_support: ['support_ticket']
+      help_support: ['support_ticket'],
+      products: ['product'],
+      services: ['service'],
+      offers_deals: ['offer'],
+      community: ['post'],
+      home: ['post', 'product', 'service', 'offer', 'story']
     };
     var types = listTypes[pageKey];
     if (!types) return;
@@ -216,9 +221,9 @@
       return;
     }
 
-    if ((pageKey === 'create_product' && /^(save draft|publish)$/.test(label)) ||
-        (pageKey === 'create_service' && /^(save draft|publish)$/.test(label)) ||
-        (pageKey === 'publish_offer' && /^(save draft|publish)$/.test(label))) {
+    if ((pageKey === 'create_product' && label === 'save draft') ||
+        (pageKey === 'create_service' && label === 'save draft') ||
+        (pageKey === 'publish_offer' && label === 'save draft')) {
       var root = document.querySelector('form') || document;
       var fields = collectFields(root);
       var type = pageKey === 'create_product' ? 'product' : (pageKey === 'create_service' ? 'service' : 'offer');
@@ -241,12 +246,7 @@
       write('twimzi.local.city', button.textContent.trim());
     }
 
-    if (button.classList.contains('fav-toggle') || button.classList.contains('save-toggle') ||
-        button.classList.contains('save-post-btn') || button.classList.contains('save-toggle') ||
-        button.id === 'detail-save-btn' || button.id === 'save-detail-btn' || button.id === 'save-supplier-btn') {
-      var key = 'twimzi.local.saved.' + (button.getAttribute('aria-label') || button.textContent.trim()).slice(0, 80);
-      write(key, !read(key, false));
-    }
+
   }, false);
 
   var savedTheme = read('twimzi.local.theme', null);
@@ -262,6 +262,70 @@
       if (bio && document.getElementById('profile-display-bio')) document.getElementById('profile-display-bio').textContent = bio;
     }
   }
+
+  var persistentToggles = document.querySelectorAll('.fav-toggle, .save-toggle, .save-post-btn, .like-btn, .like-post-btn, #detail-save-btn, #save-detail-btn, #save-supplier-btn, #like-detail-btn, #follow-author-btn, .follow-biz-btn');
+  Array.prototype.forEach.call(persistentToggles, function (button, index) {
+    var key = PREFIX + 'toggle-' + index;
+    var isLike = button.classList.contains('like-btn') || button.classList.contains('like-post-btn') || button.id === 'like-detail-btn';
+    var isFollow = button.classList.contains('follow-biz-btn') || button.id === 'follow-author-btn';
+    var active = read(key, false) === true;
+    if (active) {
+      button.classList.add(isLike ? 'text-light-tertiary' : 'text-light-primary');
+      if (isFollow) button.textContent = 'Following';
+      var icon = button.querySelector('.material-symbols-outlined');
+      if (icon) icon.textContent = isLike ? 'favorite' : 'bookmark';
+    }
+    button.addEventListener('click', function () {
+      window.setTimeout(function () {
+        var nowActive = isFollow ? button.dataset.following === 'true' || button.textContent.trim() === 'Following' :
+          button.classList.contains(isLike ? 'text-light-tertiary' : (button.classList.contains('fav-toggle') ? 'text-brand-accent' : 'text-light-primary'));
+        write(key, nowActive);
+      }, 0);
+    });
+  });
+
+  document.querySelectorAll('form[role="search"]').forEach(function (form) {
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var input = form.querySelector('input[type="search"], input[type="text"]');
+      var query = input ? input.value.trim().toLowerCase() : '';
+      if (!query) {
+        showMessage('Enter a search term to filter this demo screen.');
+        return;
+      }
+      var cards = document.querySelectorAll('.business-card, .product-card, .service-card, .offer-card, .feed-post, .post-card');
+      var visible = 0;
+      Array.prototype.forEach.call(cards, function (card) {
+        var match = card.textContent.toLowerCase().indexOf(query) !== -1;
+        card.hidden = !match;
+        if (match) visible++;
+      });
+      showMessage(visible ? visible + ' matching item(s) found.' : 'No matching demo items found.');
+    }, true);
+  });
+
+  document.querySelectorAll('.like-btn').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var active = button.classList.toggle('text-light-tertiary');
+      var icon = button.querySelector('.material-symbols-outlined');
+      if (icon) icon.textContent = active ? 'thumb_up' : 'thumb_up';
+      var count = button.querySelector('.like-count');
+      if (count) count.textContent = String(Math.max(0, parseInt(count.textContent || '0', 10) + (active ? 1 : -1)));
+    });
+  });
+
+  document.querySelectorAll('[aria-label*="Share"], [aria-label^="Share"]').forEach(function (button) {
+    button.addEventListener('click', function () {
+      var shareText = document.title + ' — Twimzi local demo';
+      if (navigator.share) {
+        navigator.share({ title: document.title, text: shareText }).catch(function () {});
+      } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareText).then(function () { showMessage('Share text copied.'); }).catch(function () { showMessage('Sharing is unavailable in this demo.'); });
+      } else {
+        showMessage('Sharing is unavailable in this demo.');
+      }
+    });
+  });
 
   renderLocalEntries();
 })();
