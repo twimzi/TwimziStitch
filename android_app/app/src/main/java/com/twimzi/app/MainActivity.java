@@ -1,6 +1,5 @@
 package com.twimzi.app;
 
-import android.app.Activity;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
@@ -149,9 +148,10 @@ public class MainActivity extends AppCompatActivity {
                     startActivityForResult(chooserIntent, FILE_CHOOSER_REQUEST_CODE);
                     return true;
                 } catch (Exception exception) {
+                    callback.onReceiveValue(null);
                     filePathCallback = null;
                     Toast.makeText(MainActivity.this, "Unable to open file picker", Toast.LENGTH_SHORT).show();
-                    return false;
+                    return true;
                 }
             }
         });
