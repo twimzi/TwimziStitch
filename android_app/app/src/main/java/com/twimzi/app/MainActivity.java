@@ -1,9 +1,13 @@
-﻿package com.twimzi.app;
+package com.twimzi.app;
 
+import android.net.Uri;
 import android.os.Bundle;
 import android.webkit.WebChromeClient;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
+import android.webkit.WebViewClient;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -14,7 +18,9 @@ import androidx.drawerlayout.widget.DrawerLayout;
 
 import com.google.android.material.navigation.NavigationView;
 
+import java.io.InputStream;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
 
 public class MainActivity extends AppCompatActivity {
@@ -25,6 +31,7 @@ public class MainActivity extends AppCompatActivity {
     private ActionBarDrawerToggle drawerToggle;
 
     private static final Map<String, String> SCREEN_ASSETS = new HashMap<>();
+    private static final Map<String, String> LINK_ROUTES = new HashMap<>();
 
     static {
         SCREEN_ASSETS.put("home", "twimzi_home.html");
@@ -43,6 +50,34 @@ public class MainActivity extends AppCompatActivity {
         SCREEN_ASSETS.put("account_security", "twimzi_account_security.html");
         SCREEN_ASSETS.put("business_dashboard", "twimzi_business_dashboard.html");
         SCREEN_ASSETS.put("community", "twimzi_community.html");
+        SCREEN_ASSETS.put("settings", "twimzi_settings.html");
+
+        LINK_ROUTES.put("twimzihome", "home");
+        LINK_ROUTES.put("twimzibusinesses", "businesses");
+        LINK_ROUTES.put("twimzisupplierprofile", "business_profile");
+        LINK_ROUTES.put("twimzisuppliers", "businesses");
+        LINK_ROUTES.put("twimzibusinessdashboard", "business_dashboard");
+        LINK_ROUTES.put("twimzemyprofile", "my_profile");
+        LINK_ROUTES.put("twimzemyproducts", "my_products");
+        LINK_ROUTES.put("twimzemyservices", "my_services");
+        LINK_ROUTES.put("twimzemyoffers", "my_offers");
+        LINK_ROUTES.put("twimzemyposts", "my_posts");
+        LINK_ROUTES.put("twimzicreatepost", "create_post");
+        LINK_ROUTES.put("twimzicreateproduct", "create_product");
+        LINK_ROUTES.put("twimzicreateservice", "create_service");
+        LINK_ROUTES.put("twimzicreatestory", "create_story");
+        LINK_ROUTES.put("twimziaccountsecurity", "account_security");
+        LINK_ROUTES.put("twimzihelpsupport", "help_support");
+        LINK_ROUTES.put("twimzisettings", "settings");
+        LINK_ROUTES.put("twimziproducts", "my_products");
+        LINK_ROUTES.put("twimziservices", "my_services");
+        LINK_ROUTES.put("twimzioffers", "my_offers");
+        LINK_ROUTES.put("twimzipublishoffer", "my_offers");
+        LINK_ROUTES.put("twimziofferdetail", "my_offers");
+        LINK_ROUTES.put("twimzipostdetail", "community");
+        LINK_ROUTES.put("twimzisavedhub", "my_profile");
+        LINK_ROUTES.put("twimzinotifications", "community");
+        LINK_ROUTES.put("twimzimystories", "create_story");
     }
 
     @Override
@@ -73,8 +108,37 @@ public class MainActivity extends AppCompatActivity {
         settings.setDomStorageEnabled(true);
         settings.setLoadWithOverviewMode(true);
         settings.setUseWideViewPort(true);
+        settings.setAllowFileAccess(true);
+        settings.setAllowContentAccess(true);
 
         webView.setWebChromeClient(new WebChromeClient());
+        webView.setWebViewClient(new WebViewClient() {
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, WebResourceRequest request) {
+                return handleInternalNavigation(view, request.getUrl().toString());
+            }
+
+            @Override
+            public boolean shouldOverrideUrlLoading(WebView view, String url) {
+                return handleInternalNavigation(view, url);
+            }
+
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {
+                Uri uri = request.getUrl();
+                String path = uri.getPath();
+                if (path != null && path.matches(".*/images/image_[1-9]\\.png")) {
+                    String fileName = path.substring(path.lastIndexOf('/') + 1);
+                    String resourceName = fileName.substring(0, fileName.lastIndexOf('.'));
+                    int resourceId = getResources().getIdentifier(resourceName, "drawable", getPackageName());
+                    if (resourceId != 0) {
+                        InputStream stream = getResources().openRawResource(resourceId);
+                        return new WebResourceResponse("image/png", null, stream);
+                    }
+                }
+                return super.shouldInterceptRequest(view, request);
+            }
+        });
 
         navigationView.setNavigationItemSelectedListener(item -> {
             int id = item.getItemId();
@@ -91,6 +155,8 @@ public class MainActivity extends AppCompatActivity {
                 loadScreen("my_offers");
             } else if (id == R.id.nav_my_posts) {
                 loadScreen("my_posts");
+            } else if (id == R.id.nav_my_products) {
+                loadScreen("my_products");
             } else if (id == R.id.nav_create_post) {
                 loadScreen("create_post");
             } else if (id == R.id.nav_create_product) {
@@ -108,7 +174,7 @@ public class MainActivity extends AppCompatActivity {
             } else if (id == R.id.nav_help_support) {
                 loadScreen("help_support");
             } else if (id == R.id.nav_settings) {
-                Toast.makeText(this, "Settings clicked", Toast.LENGTH_SHORT).show();
+                loadScreen("settings");
             }
 
             drawerLayout.closeDrawers();
@@ -118,15 +184,35 @@ public class MainActivity extends AppCompatActivity {
         loadScreen("home");
     }
 
-    private void loadScreen(String screenName) {
-        String asset = SCREEN_ASSETS.get(screenName);
-
-        if (asset == null) {
-            Toast.makeText(this, "Screen not found: " + screenName,
-                    Toast.LENGTH_SHORT).show();
-            return;
+    private boolean handleInternalNavigation(WebView view, String url) {
+        Uri uri = Uri.parse(url);
+        if (!"file".equalsIgnoreCase(uri.getScheme())) {
+            return false;
         }
 
+        String lastSegment = uri.getLastPathSegment();
+        if (lastSegment == null || !lastSegment.toLowerCase(Locale.ROOT).endsWith(".html")) {
+            return false;
+        }
+
+        String routeKey = lastSegment.substring(0, lastSegment.length() - 5)
+                .replaceAll("[^A-Za-z0-9]", "")
+                .toLowerCase(Locale.ROOT);
+        String screenName = LINK_ROUTES.get(routeKey);
+        if (screenName != null) {
+            loadScreen(screenName);
+            return true;
+        }
+
+        return false;
+    }
+
+    private void loadScreen(String screenName) {
+        String asset = SCREEN_ASSETS.get(screenName);
+        if (asset == null) {
+            Toast.makeText(this, "Screen not found: " + screenName, Toast.LENGTH_SHORT).show();
+            return;
+        }
         webView.loadUrl("file:///android_asset/" + asset);
     }
 
