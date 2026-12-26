@@ -11,9 +11,9 @@ Command-line build:
 ```powershell
 $env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot"
 $env:Path = "$env:JAVA_HOME\bin;$env:Path"
-.\\gradlew.bat --stop
-.\\gradlew.bat clean
-.\\gradlew.bat :app:assembleDebug
+.\gradlew.bat --stop
+.\gradlew.bat clean
+.\gradlew.bat :app:assembleDebug
 ```
 
 The debug APK is generated at `app/build/outputs/apk/debug/app-debug.apk`.
@@ -27,10 +27,11 @@ The navigation drawer exposes the primary screens. Links inside the Stitch HTML 
 ## Local-only behaviour
 
 - Screen inputs and selections are persisted in WebView local storage on this device.
-- Submitting a supported HTML form stores a local demo record and shows a message that backend sync is not connected.
-- Password and file input values are not stored.
+- Creating posts, products, services, offers, stories, support tickets, and profile edits stores local demo records where the screen provides the corresponding action.
+- Local demo records can be reviewed on related listing screens and remain separate from server data.
+- Password values are never stored by the local demo layer. Selected image previews remain in the current screen session only.
 - These local records are not synced, backed up, or shared with another device. Clearing app data removes them.
-- Screens that contain sample content continue to display sample content. Local storage does not create real accounts, publish posts, send messages, or update business records.
+- Screens that contain sample content continue to display sample content. Local mode does not create real accounts, publish content for other users, send messages, or update business records.
 
 ## Network and offline notes
 
