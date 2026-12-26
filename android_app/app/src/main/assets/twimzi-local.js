@@ -139,44 +139,52 @@
 
   function renderLocalEntries() {
     var listTypes = {
-      my_posts: ['post'],
-      my_products: ['product'],
-      my_services: ['service'],
-      my_offers: ['offer'],
-      my_stories: ['story'],
-      help_support: ['support_ticket'],
-      products: ['product'],
-      services: ['service'],
-      offers_deals: ['offer'],
-      community: ['post'],
-      home: ['post', 'product', 'service', 'offer', 'story']
+      my_posts: ['post'], my_products: ['product'], my_services: ['service'],
+      my_offers: ['offer'], my_stories: ['story'], help_support: ['support_ticket'],
+      products: ['product'], services: ['service'], offers_deals: ['offer'],
+      community: ['post'], home: ['post', 'product', 'service', 'offer', 'story']
     };
-    var types = listTypes[pageKey];
-    if (!types) return;
     var records = read(RECORDS_KEY, []);
-    if (!Array.isArray(records)) return;
-    var entries = records.filter(function (record) { return types.indexOf(record.type) !== -1; });
-    if (!entries.length) return;
+    if (!Array.isArray(records)) records = [];
+    var isSavedHub = pageKey === 'saved_hub';
+    var entries = isSavedHub ? read('twimzi.local.savedItems', []) :
+      (listTypes[pageKey] ? records.filter(function (record) { return listTypes[pageKey].indexOf(record.type) !== -1; }) : []);
+    if (!Array.isArray(entries) || !entries.length) return;
 
     var main = document.querySelector('main') || document.body;
     var section = document.createElement('section');
     section.className = 'mx-4 my-4 rounded-xl border border-light-outline-variant bg-light-surface dark:bg-dark-surface p-4';
     var heading = document.createElement('h2');
     heading.className = 'font-semibold text-base mb-3';
-    heading.textContent = 'Saved on this device';
+    heading.textContent = isSavedHub ? 'Saved on this device' : 'Saved on this device';
     section.appendChild(heading);
 
-    entries.slice(0, 20).forEach(function (record) {
+    entries.slice(0, 30).forEach(function (record, index) {
       var item = document.createElement('article');
       item.className = 'rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container p-3 mb-2';
       var title = document.createElement('p');
       title.className = 'font-medium text-sm';
-      title.textContent = titleFor(record);
+      title.textContent = record.title || titleFor(record);
       var meta = document.createElement('p');
       meta.className = 'text-xs text-light-on-surface-variant mt-1';
-      meta.textContent = record.status + ' · ' + new Date(record.savedAt).toLocaleString();
+      meta.textContent = isSavedHub ? (record.type || 'Saved item') + ' · saved locally' :
+        (record.status || 'saved locally') + ' · ' + new Date(record.savedAt).toLocaleString();
       item.appendChild(title);
       item.appendChild(meta);
+      if (isSavedHub) {
+        var remove = document.createElement('button');
+        remove.type = 'button';
+        remove.className = 'mt-2 text-xs font-medium text-light-error';
+        remove.textContent = 'Remove';
+        remove.addEventListener('click', function () {
+          var saved = read('twimzi.local.savedItems', []);
+          saved.splice(index, 1);
+          write('twimzi.local.savedItems', saved);
+          item.remove();
+          if (!saved.length) section.remove();
+        });
+        item.appendChild(remove);
+      }
       section.appendChild(item);
     });
     main.insertBefore(section, main.firstChild);
