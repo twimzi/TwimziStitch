@@ -402,7 +402,8 @@
       var input = form.querySelector('input[type="search"], input[type="text"]');
       var query = input ? input.value.trim().toLowerCase() : '';
       if (!query) {
-        showMessage('Enter a search term to filter this demo screen.');
+        document.querySelectorAll('main section, .business-card, .product-card, .service-card, .offer-card, .feed-post, .post-card').forEach(function (item) { item.hidden = false; });
+        showMessage('Search cleared.');
         return;
       }
       var cards = document.querySelectorAll('.business-card, .product-card, .service-card, .offer-card, .feed-post, .post-card');
