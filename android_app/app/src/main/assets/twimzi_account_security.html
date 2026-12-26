@@ -305,16 +305,16 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('change-pw-form')?.addEventListener('submit', (e) => {
         e.preventDefault();
         if (pwModal) pwModal.hidden = true;
-        showToast('Password updated successfully.');
+        showToast('Demo only: no password was changed.');
       });
       document.getElementById('forgot-pw-btn')?.addEventListener('click', () => {
         if (pwModal) pwModal.hidden = true;
-        showToast('Password reset link sent to aarav.sharma@sharmaprecision.in.');
+        showToast('Demo only: no password reset email was sent.');
       });
 
       document.getElementById('signout-others-btn')?.addEventListener('click', () => {
         document.getElementById('other-session-row')?.remove();
-        showToast('Signed out from all other devices.');
+        showToast('Demo only: other-device sessions are not connected.');
       });
 
       const delModal = document.getElementById('delete-account-modal');
@@ -322,7 +322,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('cancel-del-acc')?.addEventListener('click', () => { if (delModal) delModal.hidden = true; });
       document.getElementById('confirm-del-acc')?.addEventListener('click', () => {
         if (delModal) delModal.hidden = true;
-        showToast('Account deletion request submitted. Confirmation email sent.');
+        showToast('Demo only: no account deletion request or email was sent.');
       });
     })();
   </script>
