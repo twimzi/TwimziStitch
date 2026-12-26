@@ -20,6 +20,8 @@ import androidx.drawerlayout.widget.DrawerLayout;
 import com.google.android.material.navigation.NavigationView;
 
 import java.io.InputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.util.HashMap;
 import java.util.Locale;
 import java.util.Map;
@@ -141,10 +143,7 @@ public class MainActivity extends AppCompatActivity {
             @Override
             public void onPageFinished(WebView view, String url) {
                 super.onPageFinished(view, url);
-                view.evaluateJavascript(
-                        "(function(){var s=document.createElement('script');s.src='file:///android_asset/twimzi-local.js';document.head.appendChild(s);})();",
-                        null
-                );
+                injectLocalModeScript(view);
             }
 
             @Override
@@ -234,6 +233,20 @@ public class MainActivity extends AppCompatActivity {
         }
 
         return false;
+    }
+
+    private void injectLocalModeScript(WebView view) {
+        try (InputStream input = getAssets().open("twimzi-local.js");
+             ByteArrayOutputStream output = new ByteArrayOutputStream()) {
+            byte[] buffer = new byte[4096];
+            int count;
+            while ((count = input.read(buffer)) != -1) {
+                output.write(buffer, 0, count);
+            }
+            view.evaluateJavascript(output.toString("UTF-8"), null);
+        } catch (IOException exception) {
+            Toast.makeText(this, "Local mode could not be initialized", Toast.LENGTH_SHORT).show();
+        }
     }
 
     private void loadScreen(String screenName) {
