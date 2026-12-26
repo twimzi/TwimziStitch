@@ -38,6 +38,10 @@ jobs:
         working-directory: android_app
         run: python3 scripts/check_navigation.py
 
+      - name: Audit frontend HTML and JavaScript
+        working-directory: android_app
+        run: python3 scripts/check_frontend.py
+
       - name: Build debug APK
         working-directory: android_app
         run: |
