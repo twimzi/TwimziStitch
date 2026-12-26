@@ -114,9 +114,18 @@ local_js = ASSETS / "twimzi-local.js"
 if not local_js.is_file():
     errors.append("twimzi-local.js is missing.")
 else:
+    local_source = local_js.read_text(encoding="utf-8", errors="replace")
     result = subprocess.run(["node", "--check", str(local_js)], capture_output=True, text=True)
     if result.returncode:
         errors.append("twimzi-local.js syntax error: " + (result.stderr or result.stdout).strip())
+
+    # The local-mode router builds filenames dynamically, so validate those
+    # destinations separately from ordinary HTML href links.
+    local_targets = set(re.findall(r"navigateTo\(['\"]([^'\"]+)['\"]\)", local_source))
+    for target in sorted(local_targets):
+        destination = ASSETS / ("twimzi_" + target + ".html")
+        if not destination.is_file():
+            errors.append(f"twimzi-local.js: navigation target '{target}' has no packaged screen.")
 
 if errors:
     print("Twimzi frontend audit FAILED:")
