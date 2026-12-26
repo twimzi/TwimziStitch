@@ -289,7 +289,7 @@
   document.addEventListener('click', function (event) {
     var button = event.target.closest && event.target.closest('button');
     if (!button || event.defaultPrevented) return;
-    var label = (button.innerText || button.getAttribute('aria-label') || '').replace(/\\s+/g, ' ').trim().toLowerCase();
+    var label = (button.innerText || button.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().toLowerCase();
     if (/add images|change photo|change banner|upload photo|photo_camera/.test(label) ||
         button.id === 'change-photo-btn') {
       imagePickerTrigger = button;
@@ -305,7 +305,7 @@
   document.addEventListener('click', function (event) {
     var button = event.target.closest && event.target.closest('button');
     if (!button || event.defaultPrevented) return;
-    var label = (button.innerText || button.getAttribute('aria-label') || '').replace(/\\s+/g, ' ').trim().toLowerCase();
+    var label = (button.innerText || button.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().toLowerCase();
 
     if (button.classList.contains('nav-tab')) {
       if (label.indexOf('home') !== -1) { navigateTo('home'); return; }
