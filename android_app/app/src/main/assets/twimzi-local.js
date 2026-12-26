@@ -291,7 +291,8 @@
     if (!button || event.defaultPrevented) return;
     var label = (button.innerText || button.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().toLowerCase();
     if (/add images|change photo|change banner|upload photo|photo_camera/.test(label) ||
-        button.id === 'change-photo-btn') {
+        button.id === 'change-photo-btn' ||
+        ((pageKey === 'create_product' || pageKey === 'create_service') && /\\badd\\b/.test(label))) {
       imagePickerTrigger = button;
       localImagePicker.multiple = label.indexOf('add images') !== -1;
       localImagePicker.click();
