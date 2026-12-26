@@ -274,7 +274,7 @@
       if (label.indexOf('publish offer') !== -1) { navigateTo('publish_offer'); return; }
     }
 
-    if (button.classList.contains('card-interactive-2')) {
+    if (button.classList.contains('card-interactive-2') || button.dataset.componentId === 'card-interactive-2') {
       if (label.indexOf('products') !== -1) { navigateTo('products'); return; }
       if (label.indexOf('services') !== -1 || label.indexOf('professionals') !== -1) { navigateTo('services'); return; }
       if (label.indexOf('offers') !== -1) { navigateTo('offers_deals'); return; }
@@ -286,15 +286,15 @@
     if (label.indexOf('view product') !== -1) { navigateTo('products'); return; }
     if (label.indexOf('visit business profile') !== -1 || label === 'visit profile') { navigateTo('business_profile'); return; }
 
-    if (label === 'my profile') { navigateTo('my_profile'); return; }
+    if (label.endsWith('my profile')) { navigateTo('my_profile'); return; }
     if (label.indexOf('business dashboard') !== -1) { navigateTo('business_dashboard'); return; }
-    if (label === 'my products') { navigateTo('my_products'); return; }
-    if (label === 'my services') { navigateTo('my_services'); return; }
-    if (label === 'my offers') { navigateTo('my_offers'); return; }
-    if (label === 'my posts') { navigateTo('my_posts'); return; }
-    if (label === 'my stories') { navigateTo('my_stories'); return; }
+    if (label.endsWith('my products')) { navigateTo('my_products'); return; }
+    if (label.endsWith('my services')) { navigateTo('my_services'); return; }
+    if (label.endsWith('my offers')) { navigateTo('my_offers'); return; }
+    if (label.endsWith('my posts')) { navigateTo('my_posts'); return; }
+    if (label.endsWith('my stories')) { navigateTo('my_stories'); return; }
     if (label === 'notifications' || label.indexOf('notifications,') === 0) { navigateTo('notifications'); return; }
-    if (label === 'settings') { navigateTo('settings'); return; }
+    if (label.endsWith('settings')) { navigateTo('settings'); return; }
     if (label.indexOf('help') !== -1 && label.indexOf('support') !== -1) { navigateTo('help_support'); return; }
 
     if (label.indexOf('contact supplier') !== -1 || label === 'enquire' || label === 'consult' || label === 'book') {
