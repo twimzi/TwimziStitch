@@ -11,9 +11,9 @@ Command-line build:
 ```powershell
 $env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot"
 $env:Path = "$env:JAVA_HOME\bin;$env:Path"
-.gradlew.bat --stop
-.gradlew.bat clean
-.gradlew.bat :app:assembleDebug
+.\\gradlew.bat --stop
+.\\gradlew.bat clean
+.\\gradlew.bat :app:assembleDebug
 ```
 
 The debug APK is generated at `app/build/outputs/apk/debug/app-debug.apk`.
@@ -40,7 +40,7 @@ Some Stitch pages refer to image numbers beyond the nine packaged drawables. Tho
 
 ## Build verification
 
-GitHub Actions includes an Android debug build workflow. A successful Gradle build is required before treating the APK as build-verified. Device/emulator testing is still required for WebView rendering, navigation, form flows, Android back behaviour, and different screen sizes.
+GitHub Actions runs the navigation/asset audit, frontend HTML and inline-JavaScript checks, and Android debug build. A successful workflow is required before treating the APK as build-verified. Device/emulator testing is still required for WebView rendering, navigation, form flows, Android back behaviour, and different screen sizes.
 
 ## Project configuration
 
