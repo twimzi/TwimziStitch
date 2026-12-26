@@ -407,12 +407,21 @@
       }
       var cards = document.querySelectorAll('.business-card, .product-card, .service-card, .offer-card, .feed-post, .post-card');
       var visible = 0;
-      Array.prototype.forEach.call(cards, function (card) {
-        var match = card.textContent.toLowerCase().indexOf(query) !== -1;
-        card.hidden = !match;
-        if (match) visible++;
-      });
-      showMessage(visible ? visible + ' matching item(s) found.' : 'No matching demo items found.');
+      if (cards.length) {
+        Array.prototype.forEach.call(cards, function (card) {
+          var match = card.textContent.toLowerCase().indexOf(query) !== -1;
+          card.hidden = !match;
+          if (match) visible++;
+        });
+      } else {
+        var sections = document.querySelectorAll('main section');
+        Array.prototype.forEach.call(sections, function (section) {
+          var match = section.textContent.toLowerCase().indexOf(query) !== -1;
+          section.hidden = !match;
+          if (match) visible++;
+        });
+      }
+      showMessage(visible ? visible + ' matching section(s)/item(s) found.' : 'No matching demo items found.');
     }, true);
   });
 
