@@ -271,9 +271,12 @@
     var active = read(key, false) === true;
     if (active) {
       button.classList.add(isLike ? 'text-light-tertiary' : 'text-light-primary');
-      if (isFollow) button.textContent = 'Following';
+      if (isFollow) {
+        button.dataset.following = 'true';
+        button.textContent = 'Following';
+      }
       var icon = button.querySelector('.material-symbols-outlined');
-      if (icon) icon.textContent = isLike ? 'favorite' : 'bookmark';
+      if (icon) icon.textContent = isLike || button.classList.contains('fav-toggle') ? 'favorite' : 'bookmark';
     }
     button.addEventListener('click', function () {
       window.setTimeout(function () {
