@@ -328,13 +328,15 @@
     var isFollow = button.classList.contains('follow-biz-btn') || button.id === 'follow-author-btn';
     var active = read(key, false) === true;
     if (active) {
-      button.classList.add(isLike ? 'text-light-tertiary' : 'text-light-primary');
+      if (button.classList.contains('fav-toggle')) button.classList.add('text-brand-accent');
+      else button.classList.add(isLike ? 'text-light-tertiary' : 'text-light-primary');
       if (isFollow) {
         button.dataset.following = 'true';
         button.textContent = 'Following';
+        button.classList.add('bg-light-primary-container', 'text-light-on-primary-container');
       }
       var icon = button.querySelector('.material-symbols-outlined');
-      if (icon) icon.textContent = isLike || button.classList.contains('fav-toggle') ? 'favorite' : 'bookmark';
+      if (icon) icon.textContent = button.classList.contains('like-btn') ? 'thumb_up' : (isLike || button.classList.contains('fav-toggle') ? 'favorite' : 'bookmark');
     }
     button.addEventListener('click', function () {
       window.setTimeout(function () {
