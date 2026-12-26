@@ -1,75 +1,53 @@
-# Twimzi Android App - Ready for Android Studio
+# Twimzi Android (Stitch UI prototype)
 
-## Project Structure
+This is a standalone Android WebView app that packages the Twimzi Stitch HTML screens. It is intentionally **not connected to Supabase, Firebase, or any remote business API** yet.
 
-The Android Studio project has been created at: `c:\Projects\TwimziStitch\android_app`
+## Open and run
 
-### Project Files Created:
+Open the `android_app` folder in Android Studio. Use JDK 17 and install Android SDK Platform 34. Then sync Gradle and run the app.
 
-1. **AndroidManifest.xml** - Main application manifest with Internet permission and MainActivity configured as launcher
+Command-line build:
 
-2. **MainActivity.java** - WebView-based activity that loads Stitch-generated HTML screens via navigation menu
+```powershell
+$env:JAVA_HOME = "C:\Program Files\Eclipse Adoptium\jdk-17.0.21.10002-hotspot"
+$env:Path = "$env:JAVA_HOME\bin;$env:Path"
+.gradlew.bat --stop
+.gradlew.bat clean
+.gradlew.bat :app:assembleDebug
+```
 
-3. **activity_main.xml** - Drawer layout with WebView content area and NavigationView for screen navigation
+The debug APK is generated at `app/build/outputs/apk/debug/app-debug.apk`.
 
-4. **build.gradle** - Android project configuration (compileSdk 33, minSdk 21, targetSdk 33)
+## Included screens
 
-5. **settings.gradle** - Project settings
+Home, Businesses, Business Profile, Products, Services, Offers & Deals, Offer Detail, Community, Post Detail, Notifications, Saved Hub, Business Dashboard, My Profile, My Products, My Services, My Offers, My Posts, My Stories, Create Post, Create Product, Create Service, Create Story, Publish Offer, Account Security, Settings, and Help & Support.
 
-6. **styles.xml** - Material Design 3 themed styles matching the Twimzi design system
+The navigation drawer exposes the primary screens. Links inside the Stitch HTML pages are intercepted and routed to the corresponding packaged screen.
 
-7. **navigation_menu.xml** - Bottom navigation menu with all 14 Twimzi screens:
-   - Home, Businesses, My Profile, My Services, My Offers, My Posts
-   - Create Post, Create Product, Create Service, Create Story
-   - Account Security, Business Dashboard, Community
-   - Settings, Help & Support
+## Local-only behaviour
 
-8. **Assets (14 HTML files)** - All Stitch-generated screens converted to asset files:
-   - twimzi_home.html (1.2MB)
-   - twimzi_businesses.html (1.4MB)
-   - twimzi_business_profile.html (1.4MB)
-   - twimzi_create_post.html (16KB)
-   - twimzi_create_product.html (17KB)
-   - twimzi_create_service.html (18KB)
-   - twimzi_create_story.html (14KB)
-   - twimzi_help_support.html (20KB)
-   - twimzi_my_offers.html (22KB)
-   - twimzi_my_posts.html (19KB)
-   - twimzi_my_products.html (16KB)
-   - twimzi_my_profile.html (25KB)
-   - twimzi_my_services.html (13KB)
-   - twimzi_account_security.html (20KB)
-   - twimzi_business_dashboard.html (1.4MB)
-   - twimzi_community.html (1.4MB)
+- Screen inputs and selections are persisted in WebView local storage on this device.
+- Submitting a supported HTML form stores a local demo record and shows a message that backend sync is not connected.
+- Password and file input values are not stored.
+- These local records are not synced, backed up, or shared with another device. Clearing app data removes them.
+- Screens that contain sample content continue to display sample content. Local storage does not create real accounts, publish posts, send messages, or update business records.
 
-9. **Drawable resources** - 9 home screen images + screen preview
+## Network and offline notes
 
-## How to Run in Android Studio
+The original Stitch pages load Tailwind CSS and Poppins/Material Symbols fonts from public CDNs. The app therefore needs internet access for the complete original styling and typography. The app has no backend dependency, but it is not yet a fully offline visual bundle.
 
-1. **Open Android Studio**
-2. Select **Open** and navigate to: `c:\Projects\TwimziStitch\android_app`
-3. Wait for Gradle to sync (first time may take a while)
-4. Click **Run 'app'** or press Shift+F10 to build and run
+Some Stitch pages refer to image numbers beyond the nine packaged drawables. Those paths are mapped to available local images as a fallback so the page does not show broken-image icons; the fallback image may not match the original design image.
 
-## How It Works
+## Build verification
 
-The app uses a WebView to display all 14 Stitch-generated HTML screens. The navigation drawer allows users to switch between:
-- **Home** - Main screen with images and content
-- **Businesses** - Local business discovery
-- **My Profile/Services/Offers/Posts** - User-specific content
-- **Create** screens for posts, products, services, and stories
-- **Account Security**, **Business Dashboard**, **Community**
-- **Settings** and **Help & Support**
+GitHub Actions includes an Android debug build workflow. A successful Gradle build is required before treating the APK as build-verified. Device/emulator testing is still required for WebView rendering, navigation, form flows, Android back behaviour, and different screen sizes.
 
-All HTML, CSS, and JavaScript from the Stitch-generated code.html files are preserved and rendered in the WebView.
+## Project configuration
 
-## Design System
-
-The app uses Material Design 3 themed colors matching the original Twimzi design:
-- Brand Teal: `#0D9488`
-- Brand Accent: `#F97316` 
-- Light/Dark mode support
-- Proper typography and spacing from the design system
-
----
-**Note**: The first build may take some time to download Android SDK components. Ensure you have Android SDK installed with API 21 (Android 5.0) or higher.
+- Application ID: `com.twimzi.app`
+- Minimum SDK: 21
+- Compile SDK: 34
+- Target SDK: 33
+- Android Gradle Plugin: 8.1.4
+- Gradle wrapper: 8.4
+- Java source compatibility: 8 (build runs on JDK 17)
