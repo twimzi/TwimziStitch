@@ -10,7 +10,7 @@ local.properties
 # IDE files
 .idea/workspace.xml
 .idea/tasks.xml
-.idea/caches/
+**/.idea/caches/
 .idea/shelf/
 
 # OS files
