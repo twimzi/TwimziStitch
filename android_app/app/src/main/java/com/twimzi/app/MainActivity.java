@@ -65,6 +65,7 @@ public class MainActivity extends AppCompatActivity {
         LINK_ROUTES.put("twimzihome", "home");
         LINK_ROUTES.put("twimzibusinesses", "businesses");
         LINK_ROUTES.put("twimzisupplierprofile", "business_profile");
+        LINK_ROUTES.put("twimzibusinessprofile", "business_profile");
         LINK_ROUTES.put("twimzisuppliers", "businesses");
         LINK_ROUTES.put("twimzibusinessdashboard", "business_dashboard");
         LINK_ROUTES.put("twimzemyprofile", "my_profile");
