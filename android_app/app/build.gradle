@@ -6,6 +6,11 @@ android {
     namespace 'com.twimzi.app'
     compileSdk 34
 
+    buildFeatures {
+        // MainActivity uses BuildConfig.DEBUG to enable WebView inspection in debug builds.
+        buildConfig true
+    }
+
     defaultConfig {
         applicationId "com.twimzi.app"
         minSdk 21

@@ -283,7 +283,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </div>
         </div>
         <div class="flex items-center gap-gutter-xs">
-          <input type="text" placeholder="Reply to support..." class="flex-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm px-gutter-md">
+          <input type="text" id="ticket-reply-input" placeholder="Reply to support..." class="flex-1 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-sm px-gutter-md">
           <button type="button" id="send-ticket-reply" class="rounded-full bg-light-primary text-light-on-primary px-gutter-md py-gutter-xs-plus font-label text-label-sm">Send</button>
         </div>
       </div>
@@ -300,7 +300,29 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       document.getElementById('new-ticket-form')?.addEventListener('submit', (e) => { e.preventDefault(); if (newModal) newModal.hidden = true; });
       document.getElementById('open-ticket-detail')?.addEventListener('click', () => { if (detailModal) detailModal.hidden = false; });
       document.getElementById('close-ticket-detail')?.addEventListener('click', () => { if (detailModal) detailModal.hidden = true; });
-      document.getElementById('send-ticket-reply')?.addEventListener('click', () => { if (detailModal) detailModal.hidden = true; });
+      document.getElementById('send-ticket-reply')?.addEventListener('click', () => {
+        const input = document.getElementById('ticket-reply-input');
+        const conversation = detailModal?.querySelector('.max-h-60');
+        const message = input?.value.trim();
+        if (!message) {
+          if (input) input.focus();
+          return;
+        }
+        if (conversation) {
+          const bubble = document.createElement('div');
+          bubble.className = 'rounded-lg bg-light-primary-container dark:bg-dark-primary-container p-gutter-sm self-end max-w-[85%]';
+          const label = document.createElement('span');
+          label.className = 'font-label text-label-sm text-light-on-primary-container dark:text-dark-on-primary-container';
+          label.textContent = 'You · just now · local demo';
+          const body = document.createElement('p');
+          body.className = 'font-body text-body-sm text-light-on-primary-container dark:text-dark-on-primary-container';
+          body.textContent = message;
+          bubble.appendChild(label);
+          bubble.appendChild(body);
+          conversation.appendChild(bubble);
+        }
+        if (input) input.value = '';
+      });
     })();
   </script>
 
