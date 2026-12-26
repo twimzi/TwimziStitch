@@ -249,6 +249,55 @@
 
   }, false);
 
+  var localImagePicker = document.createElement('input');
+  localImagePicker.type = 'file';
+  localImagePicker.accept = 'image/*';
+  localImagePicker.multiple = true;
+  localImagePicker.hidden = true;
+  document.body.appendChild(localImagePicker);
+  var imagePickerTrigger = null;
+
+  localImagePicker.addEventListener('change', function () {
+    var files = Array.prototype.slice.call(localImagePicker.files || []);
+    if (!files.length) return;
+    var target = imagePickerTrigger;
+    var host = target ? (target.closest('section') || target.parentElement) : null;
+    if (host) {
+      var preview = host.querySelector('.twimzi-local-image-preview');
+      if (!preview) {
+        preview = document.createElement('div');
+        preview.className = 'twimzi-local-image-preview flex flex-wrap gap-2 mt-2';
+        host.appendChild(preview);
+      }
+      files.slice(0, 6).forEach(function (file) {
+        if (!file.type || file.type.indexOf('image/') !== 0) return;
+        var reader = new FileReader();
+        reader.onload = function () {
+          var image = document.createElement('img');
+          image.src = reader.result;
+          image.alt = 'Selected local preview';
+          image.style.cssText = 'width:64px;height:64px;object-fit:cover;border-radius:10px;border:1px solid #cbd5e1';
+          preview.appendChild(image);
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    showMessage(files.length + ' image(s) selected. Preview is local to this device.');
+    localImagePicker.value = '';
+  });
+
+  document.addEventListener('click', function (event) {
+    var button = event.target.closest && event.target.closest('button');
+    if (!button || event.defaultPrevented) return;
+    var label = (button.innerText || button.getAttribute('aria-label') || '').replace(/\\s+/g, ' ').trim().toLowerCase();
+    if (/add images|change photo|change banner|upload photo|photo_camera/.test(label) ||
+        button.id === 'change-photo-btn') {
+      imagePickerTrigger = button;
+      localImagePicker.multiple = label.indexOf('add images') !== -1;
+      localImagePicker.click();
+    }
+  }, false);
+
   function navigateTo(screen) {
     window.location.href = 'twimzi_' + screen + '.html';
   }
